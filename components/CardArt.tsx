@@ -20,10 +20,10 @@ export type ArtKey =
   | "noe"
   | "commissioning"
   | "quorum"
-  | "cut"
-  | "video"
   | "amaru"
-  | "kallpa";
+  | "kallpa"
+  | "tupu"
+  | "rccplus";
 
 const AMBER = "#F1AE04";
 const GOLD = "#F6C44A";
@@ -479,96 +479,25 @@ function Quorum() {
   );
 }
 
-// rapid-cut: a film strip with cut marks and the voiced region kept.
-function Cut() {
-  return (
-    <ArtFrame title="A clip batch-cut around the talking">
-      {/* film strip */}
-      <rect x="30" y="52" width="260" height="52" rx="6" fill="#FFFDF8" stroke="#D9CDB2" strokeWidth="1.5" />
-      {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
-        <rect key={i} x={40 + i * 31} y="58" width="8" height="6" rx="1.5" fill="#E0D4B8" />
-      ))}
-      {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
-        <rect key={i} x={40 + i * 31} y="92" width="8" height="6" rx="1.5" fill="#E0D4B8" />
-      ))}
-      {/* kept segment */}
-      <rect x="118" y="52" width="84" height="52" rx="6" fill="#F1AE0426" stroke={AMBER} strokeWidth="1.6" />
-      {/* cut marks */}
-      {[118, 202].map((x) => (
-        <line key={x} x1={x} y1="42" x2={x} y2="114" stroke="#C97A04" strokeWidth="2" strokeDasharray="4 4" style={{ animation: "qart-flow 1.8s linear infinite" }} />
-      ))}
-      {/* waveform under, voiced region amber */}
-      <g transform="translate(0,150)">
-        {[36, 48, 60, 72, 84, 96, 108, 120, 132, 144, 156, 168, 180, 192, 204, 216, 228, 240, 252, 264, 276].map((x, i) => {
-          const voiced = x >= 118 && x <= 202;
-          const h = voiced ? 12 + ((i * 7) % 16) : 3 + ((i * 5) % 5);
-          return (
-            <rect
-              key={x}
-              x={x}
-              y={-h}
-              width="5"
-              height={h * 2}
-              rx="2.5"
-              fill={voiced ? AMBER : "#E0D4B8"}
-              style={voiced ? { animation: `qart-rise 1.6s ease-in-out ${(i % 5) * 0.15}s infinite`, transformOrigin: "center", transformBox: "fill-box" } : undefined}
-            />
-          );
-        })}
-      </g>
-      <text x="160" y="34" textAnchor="middle" fontSize="9" fill="#A89A7E" fontFamily="monospace">
-        voice detected · kept
-      </text>
-    </ArtFrame>
-  );
-}
-
-// VideoOS: a timeline with clips and a preview monitor.
-function Video() {
-  return (
-    <ArtFrame title="A video editor timeline with a preview monitor">
-      {/* preview monitor */}
-      <rect x="96" y="24" width="128" height="76" rx="7" fill="#221C14" stroke="#D9CDB2" strokeWidth="1.5" />
-      <path d="M153 50 l22 12 -22 12 z" fill={AMBER} style={{ animation: "otto-breathe 3s ease-in-out infinite", transformOrigin: "center", transformBox: "fill-box" }} />
-      {/* timeline ruler */}
-      <line x1="28" y1="122" x2="292" y2="122" stroke="#E0D4B8" strokeWidth="1.5" />
-      {[28, 61, 94, 127, 160, 193, 226, 259, 292].map((x) => (
-        <line key={x} x1={x} y1="118" x2={x} y2="126" stroke="#D9CDB2" strokeWidth="1.2" />
-      ))}
-      {/* clips on the track */}
-      <rect x="34" y="132" width="74" height="26" rx="5" fill={AMBER} opacity="0.9" />
-      <rect x="114" y="132" width="96" height="26" rx="5" fill={GOLD} opacity="0.9" />
-      <rect x="216" y="132" width="58" height="26" rx="5" fill={AMBER} opacity="0.9" />
-      {/* audio track */}
-      <rect x="34" y="164" width="240" height="12" rx="4" fill="#F1AE041f" stroke="#E0D4B8" strokeWidth="1" />
-      {/* playhead */}
-      <g style={{ animation: "otto-breathe 2.6s ease-in-out infinite", transformOrigin: "center", transformBox: "fill-box" }}>
-        <line x1="150" y1="112" x2="150" y2="180" stroke={INK} strokeWidth="2" />
-        <path d="M144 112 h12 l-6 8 z" fill={INK} />
-      </g>
-    </ArtFrame>
-  );
-}
-
 // Amaru: v2 of the assistant. A voice-first app on the left feeds a queue of
 // jobs into a router, which fans out to specialist agents. Same dark HUD as
 // Otto's orb, so the two read as one lineage.
 function Amaru() {
   const agents = [
-    { y: 46, label: "train" },
+    { y: 46, label: "coach" },
     { y: 82, label: "money" },
-    { y: 118, label: "career" },
-    { y: 154, label: "notes" },
+    { y: 118, label: "personal" },
+    { y: 154, label: "master" },
   ];
   return (
-    <ArtFrame title="A voice-first app feeding a queue of jobs to a router and specialist agents" dark>
+    <ArtFrame title="An installed app over one record, read by specialist agents" dark>
       {/* the app: a phone frame with the listening orb */}
       <rect x="26" y="40" width="58" height="120" rx="10" fill="#2A221A" stroke="#F1AE0455" strokeWidth="1.4" />
       <rect x="44" y="47" width="22" height="3" rx="1.5" fill="#F1AE0440" />
       <circle cx="55" cy="100" r="13" fill={AMBER} opacity="0.25" style={breathe(3.2)} />
       <circle cx="55" cy="100" r="8" fill={GOLD} style={breathe(3.2)} />
       <text x="55" y="146" textAnchor="middle" fontSize="7" fill="#F1AE0499" fontFamily="monospace">
-        listening
+        today
       </text>
       {/* the queue: jobs flowing from the app to the router */}
       <path d="M86 100 h50" stroke="#F1AE0455" strokeWidth="1.6" strokeDasharray="5 5" style={{ animation: "qart-flow 1.4s linear infinite" }} />
@@ -623,44 +552,145 @@ function Amaru() {
         </g>
       ))}
       <text x="160" y="186" textAnchor="middle" fontSize="8" fill="#F1AE0499" fontFamily="monospace">
-        one router, specialist agents, runs unattended
+        one record, specialist agents, scheduled jobs
       </text>
     </ArtFrame>
   );
 }
 
-// Kallpa: an ERG-mode session. The trainer at the end of a Bluetooth link, a
-// flat target line, and the live power trace climbing onto it and holding.
+// Kallpa: a film playing full screen, and the see-through training HUD on top
+// of it. The power line inside the HUD settles onto the ERG target.
 function Kallpa() {
-  const trace = "M140 138 C 160 138, 166 96, 186 94 S 226 90, 246 93 S 280 91, 296 92";
+  const trace = "M196 172 C 206 172, 210 160, 222 159 S 246 158, 258 159 S 284 158, 296 158";
   return (
-    <ArtFrame title="An indoor trainer holding an ERG target over Bluetooth">
-      {/* the trainer: a wheel with a spinning flywheel mark, on its stand */}
-      <g transform="translate(58,108)">
-        <circle r="26" fill="none" stroke={INK} strokeOpacity="0.45" strokeWidth="2.5" />
-        <circle r="26" fill="none" stroke={AMBER} strokeWidth="2.5" strokeDasharray="20 143" style={spin(3)} />
-        <circle r="7" fill="#FFFDF8" stroke={INK} strokeOpacity="0.45" strokeWidth="2" />
-        <path d="M0 26 v14 M-18 40 h36" fill="none" stroke={INK} strokeOpacity="0.45" strokeWidth="2.5" strokeLinecap="round" />
+    <ArtFrame dark title="A see-through training HUD over a film">
+      {/* the film: a dusk sky, a sun, two ridgelines */}
+      <rect width="320" height="200" fill="#2B2118" />
+      <circle cx="226" cy="70" r="22" fill={GOLD} fillOpacity="0.55" style={breathe(6)} />
+      <path d="M0 120 L48 92 L92 112 L148 76 L204 108 L250 88 L320 116 V200 H0 Z" fill="#3A2C1E" />
+      <path d="M0 138 L62 118 L120 134 L178 112 L236 132 L292 120 L320 128 V200 H0 Z" fill="#46351F" />
+      {/* letterbox bars */}
+      <rect width="320" height="16" fill="#120E0A" />
+      <rect y="184" width="320" height="16" fill="#120E0A" />
+      {/* the HUD: a translucent strip, readable, with the film still visible through it */}
+      <rect x="14" y="140" width="292" height="40" rx="8" fill={AMBER} fillOpacity="0.14" stroke={GOLD} strokeOpacity="0.5" strokeWidth="1" />
+      <text x="26" y="156" fontSize="7" fill="#F6E7BF" fillOpacity="0.75" fontFamily="monospace">WATTS</text>
+      <text x="26" y="172" fontSize="13" fontWeight="700" fill="#FFF6DC" fontFamily="monospace">215</text>
+      <text x="82" y="156" fontSize="7" fill="#F6E7BF" fillOpacity="0.75" fontFamily="monospace">CADENCE</text>
+      <text x="82" y="172" fontSize="13" fontWeight="700" fill="#FFF6DC" fontFamily="monospace">88</text>
+      <text x="138" y="156" fontSize="7" fill="#F6E7BF" fillOpacity="0.75" fontFamily="monospace">STEP</text>
+      <text x="138" y="172" fontSize="13" fontWeight="700" fill="#FFF6DC" fontFamily="monospace">3:12</text>
+      <line x1="196" y1="158" x2="296" y2="158" stroke={GOLD} strokeWidth="1.4" strokeDasharray="5 4" />
+      <path d={trace} fill="none" stroke={AMBER} strokeWidth="2" strokeLinecap="round" strokeDasharray="8 8" style={{ animation: "qart-flow 1.2s linear infinite" }} />
+      <text x="296" y="150" textAnchor="end" fontSize="7" fill="#F6E7BF" fillOpacity="0.75" fontFamily="monospace">ERG target</text>
+    </ArtFrame>
+  );
+}
+
+// Tupu: a coached training week. Seven days of planned sessions, a coach on
+// the left, and one finished session checked off with a note on it.
+function Tupu() {
+  const days = ["M", "T", "W", "T", "F", "S", "S"];
+  const heights = [34, 52, 0, 44, 28, 70, 40];
+  return (
+    <ArtFrame title="A coached training week, planned and checked off">
+      {/* coach */}
+      <g transform="translate(34,58)">
+        <circle r="14" fill="#FFFDF8" stroke={INK} strokeOpacity="0.5" strokeWidth="2" />
+        <circle cy="-3" r="4.5" fill={INK} fillOpacity="0.55" />
+        <path d="M-7 8 q7 -8 14 0" fill="none" stroke={INK} strokeOpacity="0.55" strokeWidth="2" strokeLinecap="round" />
       </g>
-      {/* the Bluetooth link from the trainer up to the chart */}
-      <path d="M90 84 q18 -36 42 -30" fill="none" stroke={AMBER} strokeWidth="1.6" strokeDasharray="3 5" style={{ animation: "qart-flow 1.6s linear infinite" }} />
-      <g transform="translate(108,44)" fill="none" stroke={AMBER} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M0 -9 V9 M0 -9 L6 -4.5 L-6 4.5 M0 9 L6 4.5 L-6 -4.5" />
+      <text x="34" y="86" textAnchor="middle" fontSize="7" fill="#A89A7E" fontFamily="monospace">coach</text>
+      {/* the plan line from the coach to the week */}
+      <path d="M50 58 C 70 58, 72 80, 86 88" fill="none" stroke={AMBER} strokeWidth="1.6" strokeDasharray="3 5" style={{ animation: "qart-flow 1.6s linear infinite" }} />
+      {/* the week */}
+      {days.map((d, i) => {
+        const x = 92 + i * 31;
+        const h = heights[i];
+        const done = i === 1;
+        return (
+          <g key={i}>
+            <rect x={x} y="78" width="24" height="96" rx="5" fill="#FFFDF8" stroke="#E0D4B8" strokeWidth="1.2" />
+            {h > 0 ? (
+              <rect
+                x={x + 3}
+                y={171 - h}
+                width="18"
+                height={h}
+                rx="3"
+                fill={done ? AMBER : i === 5 ? "#F1AE0466" : "#F1AE0433"}
+                stroke={done ? "#C97A04" : "none"}
+                strokeWidth="1.2"
+              />
+            ) : null}
+            <text x={x + 12} y="190" textAnchor="middle" fontSize="8" fill="#A89A7E" fontFamily="monospace">
+              {d}
+            </text>
+          </g>
+        );
+      })}
+      {/* the check on Tuesday and the note that came back */}
+      <path d="M128 106 l5 5 l9 -11" fill="none" stroke={INK} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+      <g style={breathe(4)}>
+        <rect x="150" y="22" width="132" height="34" rx="8" fill="#FFFDF8" stroke={AMBER} strokeWidth="1.4" />
+        <path d="M150 48 l-14 18 l22 -10 Z" fill="#FFFDF8" stroke={AMBER} strokeWidth="1.4" strokeLinejoin="round" />
+        <rect x="149" y="45" width="6" height="8" fill="#FFFDF8" />
+        <text x="162" y="37" fontSize="8" fill={INK} fontFamily="monospace">Felt strong. RPE 6.</text>
+        <text x="162" y="49" fontSize="8" fill="#A89A7E" fontFamily="monospace">Coach: good, hold it.</text>
       </g>
-      <text x="296" y="38" textAnchor="end" fontSize="9" fontWeight="700" fill={INK} fontFamily="monospace">
-        FTMS over BLE
-      </text>
-      {/* the chart: a flat ERG target and the power trace holding it */}
-      <line x1="140" y1="150" x2="296" y2="150" stroke="#E0D4B8" strokeWidth="1.5" />
-      <line x1="140" y1="92" x2="296" y2="92" stroke={AMBER} strokeWidth="2" strokeDasharray="6 4" />
-      <text x="296" y="84" textAnchor="end" fontSize="8" fill="#A89A7E" fontFamily="monospace">
-        ERG target
-      </text>
-      <path d={trace} fill="none" stroke={INK} strokeOpacity="0.55" strokeWidth="2.2" strokeLinecap="round" />
-      <path d={trace} fill="none" stroke={AMBER} strokeWidth="2.2" strokeLinecap="round" strokeDasharray="8 8" style={{ animation: "qart-flow 1.2s linear infinite" }} />
-      <text x="140" y="164" fontSize="8" fill="#A89A7E" fontFamily="monospace">
-        power, held at the target
-      </text>
+    </ArtFrame>
+  );
+}
+
+// RCCPlus: work packages filling in, row by row, toward one readiness ring.
+// Generic on purpose: rows, status, a gauge. Nothing about how it works.
+function Rccplus() {
+  const rows = [0, 1, 2, 3, 4];
+  return (
+    <ArtFrame title="Work packages tracked out to the field and back">
+      {rows.map((r) => (
+        <g key={r} transform={`translate(28,${42 + r * 26})`}>
+          <rect width="58" height="16" rx="3" fill="#FFFDF8" stroke="#E0D4B8" strokeWidth="1.2" />
+          <rect x="6" y="6" width="34" height="4" rx="2" fill="#E0D4B8" />
+          {[0, 1, 2, 3, 4].map((c) => {
+            const on = c <= 4 - r;
+            return (
+              <rect
+                key={c}
+                x={66 + c * 20}
+                y="1"
+                width="14"
+                height="14"
+                rx="3"
+                fill={on ? TEAL : "#FFFDF8"}
+                fillOpacity={on ? 0.35 + c * 0.13 : 1}
+                stroke={on ? TEAL : "#E0D4B8"}
+                strokeWidth="1.2"
+              />
+            );
+          })}
+        </g>
+      ))}
+      {/* the readiness ring */}
+      <g transform="translate(250,100)">
+        <circle r="40" fill="none" stroke="#E0D4B8" strokeWidth="8" />
+        <circle
+          r="40"
+          fill="none"
+          stroke={TEAL_BRIGHT}
+          strokeWidth="8"
+          strokeLinecap="round"
+          strokeDasharray="176 252"
+          transform="rotate(-90)"
+        />
+        <circle r="40" fill="none" stroke={TEAL} strokeWidth="8" strokeDasharray="6 246" transform="rotate(-90)" style={spin(6)} />
+        <text y="4" textAnchor="middle" fontSize="15" fontWeight="700" fill={INK} fontFamily="monospace">
+          70%
+        </text>
+        <text y="18" textAnchor="middle" fontSize="7" fill="#A89A7E" fontFamily="monospace">
+          back and filed
+        </text>
+      </g>
     </ArtFrame>
   );
 }
@@ -675,10 +705,10 @@ const ART: Record<ArtKey, () => JSX.Element> = {
   noe: Noe,
   commissioning: Commissioning,
   quorum: Quorum,
-  cut: Cut,
-  video: Video,
   amaru: Amaru,
   kallpa: Kallpa,
+  tupu: Tupu,
+  rccplus: Rccplus,
 };
 
 export function CardArt({ art, className }: { art: ArtKey; className?: string }) {

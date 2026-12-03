@@ -49,7 +49,7 @@ export function Research() {
               )}
 
               <div className="flex-1">
-                <span className="inline-flex items-center rounded-full bg-primary/15 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-primary">
+                <span className="inline-flex items-center rounded-full bg-primary px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-primary-foreground">
                   {paper.type}
                 </span>
                 <h3 className="mt-3 text-lg font-medium leading-snug text-foreground">

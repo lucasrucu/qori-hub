@@ -36,13 +36,44 @@ export const PROFILE = {
   about: [
     `I build AI agents and automations that remove manual work from data-heavy industrial projects. Right now I work as a data specialist on large-scale industrial commissioning: ${SCALE.subsystems} subsystems, ${SCALE.tags} equipment tags, ${SCALE.checksheets} checksheets. The job is full of repetitive, high-stakes data work: pulling records, validating them, formatting reports, signing off readiness packages. So I automate it.`,
     "What makes the combination uncommon is the bridge. I have spent years on real industrial and commissioning sites across the U.S., Canada, Indonesia, and Peru, reading P&IDs, QC-ing equipment packages, owning the data nobody else wants to touch. I also build software. Most people in industrial data ops do not build, and most people who build have never seen a field. I do both, which means the automations I write actually fit how the work happens.",
+    "Qori is where the products live. Tupu and Kallpa come out of my own training: I race triathlon, qualified for the Age Group World Triathlon Championship 2026 in Spain, and build the tools that training needs.",
   ],
   // "Currently" chips under the about copy.
   now: [
+    "Tupu, in private testing",
     "Large-scale industrial commissioning",
-    `${SCALE.tags} equipment tags`,
-    "Triathlon Worlds 2026",
+    "Triathlon, age-group worlds 2026",
   ],
+} as const;
+
+// The front door. qori.land presents Qori first: the name Lucas builds and
+// ships products under. The person comes second, in About and Experience.
+// The headline is the hub's line from the brand house (qori-brand README).
+export const QORI = {
+  eyebrow: "Qori, by Lucas Ruiz",
+  headline: "I build tools I actually use.",
+  intro:
+    "Qori is the name I build and ship products under: a coaching platform for endurance athletes, an indoor trainer you can ride while a film plays, and the software that takes manual data work off large industrial projects.",
+} as const;
+
+// Section copy for the home page and /projects, kept here with the rest.
+export const SECTIONS = {
+  products: {
+    eyebrow: "Products",
+    title: "What Qori makes",
+    intro:
+      "Things people can open and use, plus the two I keep private for now. Each card says where it stands.",
+  },
+  work: {
+    eyebrow: "Case studies",
+    title: "Work in the field",
+    intro:
+      "The industrial work that pays for the rest, and the assistant that runs my week. Each one has a page that shows how it works.",
+  },
+  more: {
+    eyebrow: "The rest of the shelf",
+    title: "Earlier builds and sub-cases",
+  },
 } as const;
 
 // Social / contact links. Used in nav, footer, and the /card page.
@@ -87,7 +118,7 @@ export const EXPERIENCE: Experience[] = [
         name: "Mining expansion, Indonesia",
         dates: "Oct 2025 - Present",
         blurb:
-          "Engineering data management on the client's PIMS platform: validated and uploaded 10,000+ equipment and instrument records, built Python and Playwright automations that replaced manual data collection, and served as the team's primary PIMS point of contact.",
+          `Engineering data management on the client's PIMS platform: validated and uploaded the equipment and instrument records behind ${SCALE.tags} tags, built Python and Playwright automations that replaced manual data collection, and served as the team's primary PIMS point of contact.`,
       },
       {
         name: "SharePoint Document Management System (R&D, remote)",
@@ -140,52 +171,6 @@ export const EDUCATION = {
   location: "Lima, Peru",
   dates: "2021 - 2025",
 };
-
-export type SkillGroup = { label: string; items: string[] };
-
-export const SKILLS: SkillGroup[] = [
-  {
-    label: "AI & Agents",
-    items: ["Claude", "Claude Agent SDK", "LLMs", "AI Agents", "Prompt Engineering", "RAG"],
-  },
-  {
-    label: "Automation & Scripting",
-    items: ["Python", "Playwright", "Web Scraping", "Power Query M", "Power Automate", "Power Apps", "Power FX"],
-  },
-  {
-    label: "Data & Platforms",
-    items: ["PIMS (omega 365)", "Azure SQL", "PostgreSQL", "Supabase", "ETL", "Data Validation"],
-  },
-  {
-    label: "Web & Tooling",
-    items: ["Next.js", "TypeScript", "Plaid", "Git / GitHub", "Vercel", "SharePoint"],
-  },
-];
-
-export type Interest = { icon: "trophy" | "bike" | "mountain" | "activity"; title: string; detail: string };
-
-export const INTERESTS: Interest[] = [
-  {
-    icon: "trophy",
-    title: "Triathlon",
-    detail: "Qualified for the Age Group World Triathlon Championship 2026 in Spain. Regional race wins in Peru.",
-  },
-  {
-    icon: "activity",
-    title: "Endurance",
-    detail: "Half Ironman and a full marathon, structured preparation and resilience under pressure.",
-  },
-  {
-    icon: "bike",
-    title: "Enduro MTB",
-    detail: "Competitive enduro mountain biking when the terrain allows.",
-  },
-  {
-    icon: "mountain",
-    title: "Snowboarding",
-    detail: "Off-season on the mountain. Still chasing the same drive to improve.",
-  },
-];
 
 export type Publication = {
   slug: string;
@@ -245,19 +230,97 @@ export type Project = {
   flagship?: boolean;
   // Bespoke coded card artwork (components/CardArt.tsx). One per card, no screenshots.
   art?: ArtKey;
+  // Where it stands, shown as a chip when the card is not the flagship, e.g.
+  // "Live", "Private testing". This is what lets a private build (Kallpa,
+  // RCCPlus) sit on the shelf honestly with nothing to click.
+  status?: string;
   // Optional per-card accent. "experience" color-codes to the teal Patina
   // accent (commissioning-automation and its children); "quorum" to the
   // electric agent blue. Default is Sovereign amber.
   accent?: "experience" | "quorum";
 };
 
-// The featured set, in ranked order, on the landing page AND at the top of
-// /projects. Only the first, Industrial commissioning automation, is the
-// flagship (badge + beam).
+// Qori's products, in display order, at the top of the home page and of
+// /projects. Things people can use first, then the two private builds.
 //
-// Amaru sits second: v2 of the personal assistant and the one in daily use.
-// Otto, v1, moved down to MORE_PROJECTS with its case study, the same way
-// Quorum did when Otto replaced it.
+// The rule for every card: it links somewhere (a live URL, a public repo, or a
+// case-study page). Kallpa and RCCPlus are the two exceptions: private builds
+// with no public link yet, which is why they carry a `status` chip that says
+// so. The fix for either is a page of its own, the way /amaru was for Amaru.
+export const PRODUCTS: Project[] = [
+  {
+    name: "Tupu",
+    context: "tupu.qori.land",
+    status: "Private testing",
+    tagline: "Endurance training, shared between coach and athlete.",
+    description:
+      "Coaches plan workouts for their athletes, see the whole group together, and send each workout to the athlete's Garmin only when they confirm it. Athletes follow the plan, answer a short check-in after each session and get a note back. In English and Spanish, open by invitation while it is in private testing.",
+    tech: ["Next.js", "TypeScript", "Supabase", "Garmin Connect", "Claude API"],
+    live: "https://tupu.qori.land",
+    art: "tupu",
+  },
+  {
+    name: "Kallpa",
+    context: "Indoor trainer · Windows",
+    status: "Private build",
+    tagline: "My Zwift replacement: ride the coach's session while a film plays.",
+    description:
+      "Kallpa pulls the day's bike session from my coach's Garmin calendar and rides it in ERG mode on a smart trainer, so the trainer holds each target and I just pedal. The HUD is a see-through strip on top of the screen, so a film plays full screen behind it while I still see the step, the time left and what comes next. The finished ride goes back to Garmin Connect.",
+    tech: ["Python", "Bluetooth LE (FTMS)", "Tauri", "Garmin FIT"],
+    art: "kallpa",
+  },
+  {
+    name: "Rapid PDF",
+    context: "rapidpdf.qori.land",
+    status: "Free download",
+    tagline: "A Windows PDF editor that opens a big drawing instantly.",
+    description:
+      "Most PDF editors make you wait on a large engineering drawing. Rapid PDF opens the file and nothing else: several PDFs as tabs, pages dragged between them, highlights, rectangles and lines on top, and OCR only when I ask for it. Free, open source, and the files never leave the PC.",
+    tech: ["Python", "PySide6", "PyMuPDF", "Windows"],
+    live: "https://rapidpdf.qori.land",
+    repo: "https://github.com/lucasrucu/rapid-pdf",
+    art: "pages",
+  },
+  {
+    name: "Financial Dashboard",
+    context: "finance.qori.land",
+    status: "Live demo",
+    tagline: "Every account, every currency, one clear picture.",
+    description:
+      "Pulls US bank accounts through Plaid, reads Peruvian bank statements from PDF and brokerage holdings from CSV, and puts them in one ledger in dollars with a soles toggle. Claude reads the month and hands back a candid summary, flagged charges and action items. Invite only, with a live demo on sample data that needs no login.",
+    tech: ["Next.js", "Plaid", "Claude", "Supabase", "TypeScript"],
+    live: "https://finance.qori.land",
+    art: "flow",
+  },
+  {
+    name: "Career Agent",
+    context: "career.qori.land",
+    status: "Work in progress",
+    tagline: "An AI agent that runs a job search end to end.",
+    description:
+      "Reads your resume into a structured profile, pulls real job listings through the Adzuna API, scores how well you match each role, and drafts a tailored, ATS-friendly resume from your real experience.",
+    tech: ["Next.js", "Claude", "Adzuna", "Supabase", "TypeScript"],
+    live: "https://career.qori.land",
+    repo: "https://github.com/lucasrucu/career-agent",
+    art: "radar",
+  },
+  {
+    name: "Snip",
+    context: "links.qori.land",
+    status: "Live",
+    tagline: "A personal URL shortener with click tracking.",
+    description:
+      "Paste a long link, get a short one on my own domain, and track how often it is used. A small, complete product end to end.",
+    tech: ["Next.js", "Supabase", "TypeScript"],
+    live: "https://links.qori.land",
+    repo: "https://github.com/lucasrucu/snip",
+    art: "link",
+  },
+];
+
+// The case studies, in ranked order, on the home page (as "Work in the
+// field") and on /projects. Only the first, Industrial commissioning
+// automation, is the flagship (badge + beam).
 export const FEATURED_PROJECTS: Project[] = [
   {
     name: "Industrial commissioning automation",
@@ -271,72 +334,33 @@ export const FEATURED_PROJECTS: Project[] = [
     accent: "experience",
   },
   {
-    name: "Amaru",
-    context: "Personal AI assistant · v2, in daily use",
-    tagline: "A voice-first assistant with specialist agents behind a router.",
+    // Lucas approved naming it publicly. Capability only: what it does for
+    // the people who use it, never the code, the internals, or how it works.
+    name: "RCCPlus",
+    context: "Commissioning work packages · 2.0",
+    status: "Pilot",
+    tagline: "Commissioning work packages, built, tracked and filed in one place.",
     description:
-      "A Next.js progressive web app, a Node worker running a queue of specialist agents behind a router, and a Postgres schema underneath, running unattended. Training, money, career and notes each get their own agent, and the arithmetic they need is done in SQL and handed to them, so an agent chooses and never has to remember. Otto was v1. This is what I use now.",
-    tech: ["TypeScript", "Next.js", "Node", "PostgreSQL", "Claude API", "Docker", "systemd"],
+      "A tool for the document controllers on a commissioning project. It builds the work packages and their labels, tracks each package out to the field and back with a barcode scan, and files the signed pages that return into one complete package. I rebuilt it as version 2.0, now in pilot with the team.",
+    tech: ["Document generation", "Barcode tracking", "PDF"],
+    art: "rccplus",
+    accent: "experience",
+  },
+  {
+    name: "Amaru",
+    context: "Personal assistant · v2, in daily use",
+    tagline: "My week, my training and my money, in one installed app.",
+    description:
+      "An installed web app with a week view, training and money, over a Postgres record that scheduled jobs keep current from my training calendar, my activities and my banks. Specialist agents read that record and are handed numbers already counted in SQL, so an agent chooses and never has to remember. Otto was v1. This is what I use now.",
+    tech: ["TypeScript", "Next.js", "PostgreSQL", "Supabase", "Claude"],
     page: "/amaru",
     art: "amaru",
   },
-  {
-    name: "Financial Dashboard",
-    context: "finance.qori.land",
-    tagline: "A production data pipeline with an AI layer on real money.",
-    description:
-      "Plaid pulls real transactions from multiple banks, Claude analyzes spending, and Supabase stores everything behind row-level security. A real, secure, multi-user data product with AI on top, not a toy demo.",
-    tech: ["Next.js", "Plaid", "Claude", "Supabase", "TypeScript"],
-    live: "https://finance.qori.land",
-    repo: "https://github.com/lucasrucu/Financial-Dashboard",
-    art: "flow",
-  },
 ];
 
-// The rest of the shelf. Listed on /projects under the featured set.
-//
-// This list is a portfolio, not an inventory. A card that links nowhere costs
-// more than it adds, which is why rapid-cut and VideoOS came off it: neither
-// had a live link, a repo, or a case study, so there was nothing to click.
-//
-// One card breaks that rule today, Kallpa: the repository is private and there
-// is no case study yet, so nothing on the card is clickable. It stays because
-// it is the only build on the shelf that talks to hardware. Amaru used to sit
-// here too; a case study at /amaru was the fix, and the same fix is available
-// to Kallpa whenever the build is worth a page.
+// The rest of the shelf, on /projects only: the commissioning sub-cases and
+// the two earlier assistants, each with its own page.
 export const MORE_PROJECTS: Project[] = [
-  {
-    name: "Otto",
-    context: "Personal AI assistant · v1",
-    tagline: "The v1 assistant: voice-first, and it built this site.",
-    description:
-      "A local AI assistant built on the Claude Agent SDK with a voice-driven HUD and multi-agent orchestration. Speak a command, watch an automation run: data pulls, report generation, readiness sign-offs. It built the rest of this site, and Amaru, its successor, is what I use now.",
-    tech: ["Python", "Claude Agent SDK", "Multi-agent", "Voice (STT/TTS)", "FastAPI"],
-    page: "/otto",
-    art: "orb",
-  },
-  {
-    name: "Quorum",
-    context: "Personal build · frozen",
-    tagline: "A company of AI agents, run by one person.",
-    description:
-      "An OS where AI agents worked as employees. An orchestrator dispatched the work, agents built in parallel inside isolated git worktrees, and a live pipeline board showed the one thing that actually needed me. It shipped real software. Frozen now, because one assistant turned out to beat a company of them.",
-    tech: ["TypeScript", "Claude Agent SDK", "Next.js", "Telegram", "Git"],
-    page: "/quorum",
-    art: "quorum",
-    accent: "quorum",
-  },
-  {
-    name: "Career Agent",
-    context: "career.qori.land",
-    tagline: "An AI agent that runs a job search end to end.",
-    description:
-      "Reads your resume into a structured profile, pulls real job listings through the Adzuna API, scores how well you match each role, and drafts a tailored, ATS-friendly resume from your real experience. Still a work in progress.",
-    tech: ["Next.js", "Claude", "Adzuna", "Supabase", "TypeScript"],
-    live: "https://career.qori.land",
-    repo: "https://github.com/lucasrucu/career-agent",
-    art: "radar",
-  },
   {
     name: "NoE Toolkit",
     context: "Industrial commissioning · sub-case",
@@ -360,35 +384,25 @@ export const MORE_PROJECTS: Project[] = [
     accent: "experience",
   },
   {
-    name: "rapid-pdf",
-    context: "rapidpdf.qori.land",
-    tagline: "A fast Windows desktop app for real PDF work.",
+    name: "Otto",
+    context: "Personal AI assistant · v1",
+    tagline: "The v1 assistant: voice-first, and it built this site.",
     description:
-      "Reorder, delete, and combine pages, then mark them up with text, rectangles, and lines, all in one keyboard-driven canvas. A shipped, installable Windows product, not a demo.",
-    tech: ["Python", "PySide6", "PyMuPDF", "Desktop"],
-    live: "https://rapidpdf.qori.land",
-    repo: "https://github.com/lucasrucu/rapid-pdf",
-    art: "pages",
+      "A local AI assistant built on the Claude Agent SDK with a voice-driven HUD and multi-agent orchestration. Speak a command, watch an automation run: data pulls, report generation, readiness sign-offs. It built the rest of this site, and Amaru, its successor, is what I use now.",
+    tech: ["Python", "Claude Agent SDK", "Multi-agent", "Voice (STT/TTS)", "FastAPI"],
+    page: "/otto",
+    art: "orb",
   },
   {
-    name: "Snip",
-    context: "links.qori.land",
-    tagline: "A personal URL shortener with click tracking.",
+    name: "Quorum",
+    context: "Personal build · frozen",
+    tagline: "A company of AI agents, run by one person.",
     description:
-      "Paste a long link, get a short one on my own domain, and track how often it is used. A small, complete product end to end.",
-    tech: ["Next.js", "Supabase", "TypeScript"],
-    live: "https://links.qori.land",
-    repo: "https://github.com/lucasrucu/snip",
-    art: "link",
-  },
-  {
-    name: "Kallpa",
-    context: "Personal build · indoor trainer",
-    tagline: "An indoor trainer controller that holds an ERG target over Bluetooth.",
-    description:
-      "Drives a Wahoo KICKR in ERG mode over Bluetooth Low Energy using the FTMS protocol: set a target and the trainer holds it. The one build on this shelf that talks to hardware.",
-    tech: ["Bluetooth Low Energy", "FTMS", "ERG mode"],
-    art: "kallpa",
+      "An OS where AI agents worked as employees. An orchestrator dispatched the work, agents built in parallel inside isolated git worktrees, and a live pipeline board showed the one thing that actually needed me. It shipped real software. Frozen now, because one assistant turned out to beat a company of them.",
+    tech: ["TypeScript", "Claude Agent SDK", "Next.js", "Telegram", "Git"],
+    page: "/quorum",
+    art: "quorum",
+    accent: "quorum",
   },
 ];
 
@@ -426,7 +440,7 @@ export const OTTO = {
   // single badge on the commissioning card: one word, one meaning.
   eyebrow: "Personal build · v1",
   // Hero line for the showcase page.
-  tagline: "A voice-first AI assistant that runs my work.",
+  tagline: "A voice-first AI assistant that ran my work.",
   intro:
     "Otto is the first version of my personal AI operating layer. It is built on the Claude Agent SDK, talks back, and executes my automations on command. A personal build, not a public product, and the v1 that Amaru replaced.",
   // Honest current state. Otto is v1: it built this site, still runs, and has
@@ -435,7 +449,7 @@ export const OTTO = {
   // Plain framing of what it is.
   what: [
     "I do a lot of repetitive, high-stakes data work on industrial projects: pulling records, generating reports, signing off readiness packages. Otto is how I stopped driving each of those by hand.",
-    "I speak a command, Otto figures out which automation to run, runs it, and reports back. Same brain across every task: one set of skills, one shared memory, one assistant. It has grown well past the automations it started with, and it now writes and ships software of its own.",
+    "I speak a command, Otto figures out which automation to run, runs it, and reports back. Same brain across every task: one set of skills, one shared memory, one assistant. It grew well past the automations it started with, and ended up writing and shipping software of its own.",
   ],
   capabilities: [
     {
@@ -493,11 +507,6 @@ export const OTTO = {
     "A version-controlled memory vault carries context between sessions and machines.",
     "Nothing merges until the conventions check and the build are both clean.",
   ],
-  // Demo GIF spots. No assets yet. Placeholders flagged for Lucas to fill.
-  demos: [
-    "Demo: the orb listening, then speaking back",
-    "Demo: a voice command launching an automation",
-  ],
 } as const;
 
 // Amaru showcase content. v2 of the personal assistant and the one in daily
@@ -519,50 +528,50 @@ export const AMARU = {
   // Deliberately parallel with Otto's "Personal build · v1" so the lineage
   // reads at a glance.
   eyebrow: "Personal build · v2",
-  tagline: "A voice-first assistant with specialist agents behind a router.",
+  tagline: "My week, my training and my money, in one installed app.",
   intro:
-    "Amaru is the second version of my personal AI operating layer: an installed app I talk to, a queue of work on a small server, and a written record underneath that both of us read and write. Otto was v1 and proved the idea. Amaru is the rebuild that fixed what v1 got wrong.",
-  status: "v2. In daily use, running unattended.",
+    "Amaru is the second version of my personal AI operating layer: an installed app with four areas, a written record underneath, and specialist agents that read it. Otto was v1 and proved the idea. Amaru is the rebuild that fixed what v1 got wrong.",
+  status: "v2. In daily use.",
   what: [
     "Otto worked, and I used it every day, which is exactly how I found its limits. It reasoned from a blank page every time. Ask it the same kind of question twice in one week and it could answer both well and still contradict itself, because nothing it produced knew what it had produced before. That is not a prompt you can rewrite your way out of.",
     "So Amaru splits the work in two. Anything that can be counted is counted first, in the database, and handed to the model as a number. Anything that needs a judgement call is left to the model. The agent chooses; it never has to remember, so it cannot forget. Everything else on this page follows from that one split.",
   ],
   capabilities: [
     {
-      icon: "mic",
-      title: "Voice in, anywhere",
+      icon: "browser",
+      title: "One installed app",
       detail:
-        "An installed app, voice first, typing as the fallback. What I say lands exactly as I said it and is never edited or deleted. Everything derived from it is written somewhere else.",
+        "Four areas: the week, training, money and settings. It shows the same record the agents work from, on the phone or the laptop, so what I see and what they see never drift apart.",
+    },
+    {
+      icon: "schedule",
+      title: "It keeps itself current",
+      detail:
+        "Scheduled jobs keep the record up to date on their own: the training calendar, finished sessions, bank transactions and exchange rates arrive without anyone opening anything.",
     },
     {
       icon: "workflow",
-      title: "A router in front of specialists",
+      title: "Specialists, one per domain",
       detail:
-        "One way in, several agents behind it. Each specialist knows one domain and carries only the instructions for that domain, and the router decides where a piece of work belongs. No agent carries the whole system in its head.",
+        "A coach, a money agent, a personal agent, and one that sees across them. Each carries only the instructions for its own domain, and all of them read the same record.",
     },
     {
-      icon: "code",
-      title: "It writes and ships its own software",
+      icon: "search",
+      title: "Searched before it is written",
       detail:
-        "It branches, writes the code, runs the checks, and opens the change. Anything that leaves the machine waits behind an approvals gate that I hold, so it can build all night and still not act on my behalf without me.",
-    },
-    {
-      icon: "browser",
-      title: "A browser it looks through",
-      detail:
-        "Plenty of systems never shipped an API. The agent drives a real browser against them, reads the rendered page the way a person would, and checks its own work by looking at what it built.",
+        "Everything it knows is searched first. A new note is only written when nothing already covers it, so the record grows instead of repeating itself.",
     },
     {
       icon: "review",
-      title: "The reviewer is not the author",
+      title: "Mistakes come with a guard",
       detail:
-        "A separate profile checks the work of the one that wrote it, and has to reproduce the defect before the fix and after it. A clean typecheck is not evidence that anything works.",
+        "When an agent catches its own mistake, it writes down what happened and the guard that stops it happening again. The same error is not made twice.",
     },
     {
-      icon: "deploy",
-      title: "It deploys itself, and can undo it",
+      icon: "code",
+      title: "It still ships software",
       detail:
-        "A merge triggers its own rebuild and restart. The rollback runs on the host rather than inside the thing it just replaced, which is the difference between a bad deploy that recovers and one that takes the recovery down with it.",
+        "Coding sessions open by reading the record and close by writing to it, so work started on one machine is picked up on another without being explained again.",
     },
   ] as const,
   // The four principles are the point of the page. Each one is a real defect
@@ -591,22 +600,20 @@ export const AMARU = {
   ] as const,
   // Concrete jobs, in the abstract. Capability, never contents.
   does: [
-    "Take something spoken in passing and file it against the right work without me choosing where.",
+    "Keep the training calendar, finished sessions and bank transactions current without me opening anything.",
     "Compute the numbers a decision depends on before any model is asked to make it.",
-    "Open, review and merge changes across several repositories, behind an approval I hold.",
-    "Drive a browser against systems that never shipped an API, and read the result.",
-    "Run standing jobs overnight and report what changed while I slept.",
-    "Deploy itself, and put itself back if the new version does not come up.",
+    "Lay out the week so training, work and everything else sit in one view.",
+    "Hand a training question to the coach agent with the numbers already counted.",
+    "Record its own mistakes, each with the guard that prevents it.",
     "Hand the next session the written record, so a settled question is never asked twice.",
   ],
   architecture: [
-    "An installed progressive web app is the only surface. Voice first, typing as the fallback, nothing heavy running in the app.",
-    "A queue on a small server, and a worker that pulls jobs off it. Work survives a closed tab and a dead connection.",
-    "A router in front of specialist agents, one per domain, each carrying only its own instructions.",
+    "An installed progressive web app is the only surface: the week, training, money and settings.",
     "A Postgres record underneath. Views do the arithmetic and hand agents the numbers, so no agent has to reconstruct history to act.",
+    "Scheduled jobs inside the database do the syncing, so there is no server of my own to keep alive.",
+    "Specialist agents, one per domain, each carrying only its own instructions and reading the same record.",
     "Raw input in one place, derived rows in another. Neither can overwrite the other.",
-    "Every session opens by reading the record and closes by writing to it. Nothing important lives only in a conversation.",
-    "A review profile that reproduces a defect before and after the fix, and a self-deploy whose rollback runs on the host.",
+    "v2 started with a server, a job queue and voice. In September 2026 that was retired for this simpler shape, and the record carried over untouched.",
   ],
   // Why the page shows the shape and not the contents. Says the quiet part
   // out loud so a reader does not assume there is nothing to show.

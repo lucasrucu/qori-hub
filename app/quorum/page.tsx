@@ -14,6 +14,7 @@ import { SiteContact } from "@/components/SiteContact";
 import { PROFILE, QUORUM } from "@/lib/profile";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/quorum" },
   title: `${QUORUM.name}: ${QUORUM.tagline}`,
   description: QUORUM.intro,
 };
@@ -39,12 +40,12 @@ export default function QuorumPage() {
             className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            All projects
+            All work
           </a>
         </nav>
       </header>
 
-      <main>
+      <main id="main">
         {/* Hero: Quorum's deep navy, its own brand. */}
         <section className="relative overflow-hidden border-b border-quorum/30 bg-[#12142C] text-white">
           <div
@@ -248,7 +249,7 @@ export default function QuorumPage() {
                 className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-quorum px-5 py-2.5 text-sm font-medium text-quorum-foreground transition-opacity hover:opacity-90"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                Back to projects
+                Back to all work
               </a>
             </div>
           </div>

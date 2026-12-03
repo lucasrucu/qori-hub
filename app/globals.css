@@ -10,16 +10,6 @@
   }
 }
 
-/* Aurora headline shimmer (components/ui/aurora-text.tsx). */
-@keyframes aurora {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-.animate-aurora {
-  animation: aurora 10s ease infinite;
-}
-
 /* Bespoke card-art motion (components/CardArt.tsx). Subtle, looped. */
 @keyframes qart-flow {
   to { stroke-dashoffset: -22; }
@@ -123,7 +113,8 @@
   [class*="avatar-"],
   [class*="quorum-slide"],
   [class*="quorum-bubble"],
-  .animate-aurora {
+  /* CardArt sets its loops inline, so match the style attribute too. */
+  [style*="animation"] {
     animation: none !important;
   }
   [class*="otto-type"] { width: 13.5rem !important; }
@@ -181,12 +172,21 @@
     @apply border-border outline-ring/50;
   }
 
+  /* A focus ring that can be seen: dark brown on cream is ~15:1, and it
+     still reads on the amber buttons. */
+  :focus-visible {
+    outline: 2px solid hsl(var(--foreground));
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
   body {
     @apply bg-background text-foreground;
   }
 
   html {
     @apply font-sans;
-    scroll-behavior: smooth;
+    /* Anchor targets land below the sticky header, not under it. */
+    scroll-padding-top: 5rem;
   }
 }

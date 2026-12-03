@@ -1,14 +1,20 @@
+import type { Metadata } from "next";
+
 import { About } from "@/components/About";
 import { Experience } from "@/components/Experience";
-import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
-import { Interests } from "@/components/Interests";
 import { Nav } from "@/components/Nav";
 import { Projects } from "@/components/Projects";
 import { Research } from "@/components/Research";
-import { Skills } from "@/components/Skills";
+import { SiteContact } from "@/components/SiteContact";
+import { FEATURED_PROJECTS, PRODUCTS, SECTIONS } from "@/lib/profile";
 import { personJsonLd } from "@/lib/schema";
 
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
+// Qori first: what it makes, then the case studies, then who is behind it.
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -20,16 +26,15 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd()) }}
       />
       <Nav />
-      <main>
+      <main id="main">
         <Hero />
+        <Projects id="products" items={PRODUCTS} copy={SECTIONS.products} />
+        <Projects id="work" items={FEATURED_PROJECTS} copy={SECTIONS.work} showAllLink tinted />
         <About />
         <Experience />
         <Research />
-        <Skills />
-        <Projects />
-        <Interests />
       </main>
-      <Footer />
+      <SiteContact />
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowLeft, Code2, GitBranch, Mic, MonitorSmartphone, ShieldCheck, Workflow } from "lucide-react";
+import { ArrowLeft, CalendarClock, Code2, MonitorSmartphone, Search, ShieldCheck, Workflow } from "lucide-react";
 
 import { AmaruRecordDemo, AmaruSplitDemo } from "@/components/AmaruMotion";
 import { CardArt } from "@/components/CardArt";
@@ -9,6 +9,7 @@ import { SiteContact } from "@/components/SiteContact";
 import { AMARU, PROFILE } from "@/lib/profile";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/amaru" },
   title: `${AMARU.name}: ${AMARU.tagline}`,
   description: AMARU.intro,
 };
@@ -19,12 +20,12 @@ export const metadata: Metadata = {
 // of the page. No personal data, no schema, no deployment detail, no costs.
 // See the block comment on AMARU in lib/profile.ts.
 const CAP_ICONS = {
-  mic: Mic,
-  workflow: Workflow,
-  code: Code2,
   browser: MonitorSmartphone,
+  schedule: CalendarClock,
+  workflow: Workflow,
+  search: Search,
   review: ShieldCheck,
-  deploy: GitBranch,
+  code: Code2,
 } as const;
 
 export default function AmaruPage() {
@@ -40,12 +41,12 @@ export default function AmaruPage() {
             className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            All projects
+            All work
           </a>
         </nav>
       </header>
 
-      <main>
+      <main id="main">
         {/* Hero */}
         <section className="border-b border-border">
           <div className="mx-auto grid max-w-5xl items-center gap-12 px-6 py-20 sm:py-24 md:grid-cols-[1.4fr_1fr]">
@@ -227,7 +228,7 @@ export default function AmaruPage() {
                 className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                Back to projects
+                Back to all work
               </a>
             </div>
           </div>
