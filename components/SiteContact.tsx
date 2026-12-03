@@ -7,10 +7,10 @@ import { PROFILE, SOCIALS } from "@/lib/profile";
 // Says whose work this is, and how to reach him, on every route that is not
 // the home page.
 //
-// WHY THIS EXISTS: components/Footer.tsx is rendered by app/page.tsx and by
-// nothing else, so a visitor landing straight on a case study, which is how
-// most of them arrive, could read the whole page without learning a name or
-// finding a way to get in touch. Eight of the nine routes were like that.
+// WHY THIS EXISTS: a visitor landing straight on a case study, which is how
+// most of them arrive, should not read a whole page without learning a name or
+// finding a way to get in touch. It is the one footer on every route, the home
+// page included.
 //
 // Two tiers on purpose. The block is visible and meant to be noticed; the line
 // under it is the small, quiet credit that belongs at the very bottom.
@@ -41,7 +41,7 @@ export function SiteContact({ accent }: { accent?: "experience" | "quorum" }) {
   const a = ACCENTS[accent ?? "default"];
 
   return (
-    <footer className="border-t border-border bg-secondary/60">
+    <footer id="contact" className="border-t border-border bg-secondary/60">
       <div className="mx-auto max-w-5xl px-6 py-14">
         {/* The visible block: a face, a name, a title, and the two ways in. */}
         <div
@@ -96,16 +96,16 @@ export function SiteContact({ accent }: { accent?: "experience" | "quorum" }) {
               ·
             </span>
             <a href="/projects" className="transition-colors hover:text-foreground">
-              All projects
+              All work
             </a>
           </p>
-          <div className="flex items-center gap-5 text-muted-foreground">
+          <div className="-mx-3 flex items-center gap-1 text-muted-foreground">
             <a
               href={SOCIALS.linkedin}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
-              className="transition-colors hover:text-foreground"
+              className="inline-flex size-10 items-center justify-center rounded-full transition-colors hover:text-foreground"
             >
               <LinkedInIcon className="h-4 w-4" />
             </a>
@@ -114,14 +114,14 @@ export function SiteContact({ accent }: { accent?: "experience" | "quorum" }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"
-              className="transition-colors hover:text-foreground"
+              className="inline-flex size-10 items-center justify-center rounded-full transition-colors hover:text-foreground"
             >
               <GitHubIcon className="h-4 w-4" />
             </a>
             <a
               href={`mailto:${SOCIALS.email}`}
               aria-label="Email"
-              className="transition-colors hover:text-foreground"
+              className="inline-flex size-10 items-center justify-center rounded-full transition-colors hover:text-foreground"
             >
               <Mail className="h-4 w-4" />
             </a>

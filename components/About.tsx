@@ -5,7 +5,10 @@ export function About() {
   return (
     <section id="about" className="bg-secondary/60 border-b border-border">
       <div className="mx-auto max-w-5xl px-6 py-16 sm:py-20">
-        <Eyebrow>Who I am</Eyebrow>
+        <Eyebrow>About</Eyebrow>
+        <h2 className="mt-6 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+          Who builds Qori
+        </h2>
         <div className="mt-6 grid gap-8 md:grid-cols-[2fr_1fr]">
           <div className="space-y-4">
             {PROFILE.about.map((para) => (
@@ -15,9 +18,9 @@ export function About() {
             ))}
           </div>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+            <h3 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
               Currently
-            </p>
+            </h3>
             <ul className="mt-4 space-y-2">
               {PROFILE.now.map((item) => (
                 <li

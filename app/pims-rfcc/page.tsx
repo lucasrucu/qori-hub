@@ -8,6 +8,7 @@ import { SiteContact } from "@/components/SiteContact";
 import { PIMS_RFCC, PROFILE } from "@/lib/profile";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/pims-rfcc" },
   title: `${PIMS_RFCC.name}: ${PIMS_RFCC.tagline}`,
   description: PIMS_RFCC.intro,
 };
@@ -30,12 +31,12 @@ export default function PimsRfccPage() {
             className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            All projects
+            All work
           </a>
         </nav>
       </header>
 
-      <main>
+      <main id="main">
         {/* Hero */}
         <section className="border-b border-border">
           <div className="mx-auto max-w-5xl px-6 py-20 sm:py-24">
@@ -191,7 +192,7 @@ export default function PimsRfccPage() {
                 className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-experience px-5 py-2.5 text-sm font-medium text-experience-foreground transition-opacity hover:opacity-90"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                Back to projects
+                Back to all work
               </a>
             </div>
           </div>

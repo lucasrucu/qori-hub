@@ -13,6 +13,7 @@ import { PROFILE, SOCIALS } from "@/lib/profile";
 import { personJsonLd } from "@/lib/schema";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/card" },
   title: `${PROFILE.name} · ${PROFILE.title}`,
   description: `${PROFILE.name}. ${PROFILE.title} · ${PROFILE.location}. Connect with me.`,
 };

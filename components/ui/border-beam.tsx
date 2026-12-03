@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, type MotionStyle, type Transition } from "motion/react";
+import { motion, useReducedMotion, type MotionStyle, type Transition } from "motion/react";
 
 import { cn } from "@/lib/utils";
 
@@ -35,6 +35,9 @@ export const BorderBeam = ({
   initialOffset = 0,
   borderWidth = 1.5,
 }: BorderBeamProps) => {
+  // motion/react does not read the CSS reduced-motion rule, so ask directly.
+  const reduce = useReducedMotion();
+  if (reduce) return null;
   return (
     <div
       className="pointer-events-none absolute inset-0 rounded-[inherit] border-transparent"
