@@ -53,7 +53,7 @@ export const QORI = {
   eyebrow: "Qori, by Lucas Ruiz",
   headline: "I build tools I actually use.",
   intro:
-    "Qori is the name I build and ship products under: a coaching platform for endurance athletes, an indoor trainer you can ride while a film plays, and the software that takes manual data work off large industrial projects.",
+    "Qori is the name I build and ship products under: a coaching platform for endurance athletes, an indoor trainer you can ride while a film plays, a workspace for a real-estate agent, and the software that takes manual data work off large industrial projects.",
 } as const;
 
 // Section copy for the home page and /projects, kept here with the rest.
@@ -244,9 +244,10 @@ export type Project = {
 // /projects. Things people can use first, then the two private builds.
 //
 // The rule for every card: it links somewhere (a live URL, a public repo, or a
-// case-study page). Kallpa and RCCPlus are the two exceptions: private builds
-// with no public link yet, which is why they carry a `status` chip that says
-// so. The fix for either is a page of its own, the way /amaru was for Amaru.
+// case-study page). Kallpa, Wasi and RCCPlus are the exceptions: private
+// builds with no public link, which is why they carry a `status` chip that
+// says so. Wasi's address is a sign-in page for a client, so it is never
+// linked. The fix for any of them is a page of its own, the way /amaru was.
 export const PRODUCTS: Project[] = [
   {
     name: "Tupu",
@@ -268,6 +269,16 @@ export const PRODUCTS: Project[] = [
       "Kallpa pulls the day's bike session from my coach's Garmin calendar and rides it in ERG mode on a smart trainer, so the trainer holds each target and I just pedal. The HUD is a see-through strip on top of the screen, so a film plays full screen behind it while I still see the step, the time left and what comes next. The finished ride goes back to Garmin Connect.",
     tech: ["Python", "Bluetooth LE (FTMS)", "Tauri", "Garmin FIT"],
     art: "kallpa",
+  },
+  {
+    name: "Wasi",
+    context: "Real-estate workspace",
+    status: "Private pilot",
+    tagline: "A real-estate agent's listings, contacts and social posts in one place.",
+    description:
+      "Every property for sale in one workspace: its price history, kept in full rather than overwritten, the people interested in it with their follow-ups, and its expenses with the receipts attached. Each property's videos are scheduled to Instagram and TikTok from the same screen, and the results come back to it. In a private pilot with one agent.",
+    tech: ["CRM", "Social scheduling", "PWA"],
+    art: "wasi",
   },
   {
     name: "Rapid PDF",
@@ -303,18 +314,6 @@ export const PRODUCTS: Project[] = [
     live: "https://career.qori.land",
     repo: "https://github.com/lucasrucu/career-agent",
     art: "radar",
-  },
-  {
-    name: "Snip",
-    context: "links.qori.land",
-    status: "Live",
-    tagline: "A personal URL shortener with click tracking.",
-    description:
-      "Paste a long link, get a short one on my own domain, and track how often it is used. A small, complete product end to end.",
-    tech: ["Next.js", "Supabase", "TypeScript"],
-    live: "https://links.qori.land",
-    repo: "https://github.com/lucasrucu/snip",
-    art: "link",
   },
 ];
 
@@ -358,8 +357,8 @@ export const FEATURED_PROJECTS: Project[] = [
   },
 ];
 
-// The rest of the shelf, on /projects only: the commissioning sub-cases and
-// the two earlier assistants, each with its own page.
+// The rest of the shelf, on /projects only: the commissioning sub-cases, the
+// two earlier assistants, and Snip.
 export const MORE_PROJECTS: Project[] = [
   {
     name: "NoE Toolkit",
@@ -382,6 +381,18 @@ export const MORE_PROJECTS: Project[] = [
     page: "/pims-rfcc",
     art: "pipeline",
     accent: "experience",
+  },
+  {
+    name: "Snip",
+    context: "links.qori.land",
+    status: "Live",
+    tagline: "A personal URL shortener with click tracking.",
+    description:
+      "Paste a long link, get a short one on my own domain, and track how often it is used. A small, complete product end to end.",
+    tech: ["Next.js", "Supabase", "TypeScript"],
+    live: "https://links.qori.land",
+    repo: "https://github.com/lucasrucu/snip",
+    art: "link",
   },
   {
     name: "Otto",

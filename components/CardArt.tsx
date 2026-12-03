@@ -23,7 +23,8 @@ export type ArtKey =
   | "amaru"
   | "kallpa"
   | "tupu"
-  | "rccplus";
+  | "rccplus"
+  | "wasi";
 
 const AMBER = "#F1AE04";
 const GOLD = "#F6C44A";
@@ -695,6 +696,44 @@ function Rccplus() {
   );
 }
 
+// Wasi ("house" in Quechua): a listing, its price history kept step by step,
+// and the property's videos queued as scheduled posts.
+function Wasi() {
+  return (
+    <ArtFrame title="A property listing with its price history and scheduled posts">
+      {/* the house */}
+      <g transform="translate(30,40)">
+        <rect x="0" y="0" width="104" height="120" rx="10" fill="#FFFDF8" stroke="#E0D4B8" strokeWidth="1.4" />
+        <path d="M22 54 L52 30 L82 54" fill="none" stroke={INK} strokeOpacity="0.6" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" />
+        <rect x="30" y="54" width="44" height="34" rx="2" fill="#F1AE0426" stroke={INK} strokeOpacity="0.6" strokeWidth="2" />
+        <rect x="47" y="68" width="10" height="20" fill={AMBER} />
+        <rect x="14" y="98" width="52" height="6" rx="3" fill="#E0D4B8" />
+        <rect x="14" y="108" width="34" height="5" rx="2.5" fill="#EFE5CF" />
+        <text x="96" y="16" textAnchor="end" fontSize="7" fill="#A89A7E" fontFamily="monospace">for sale</text>
+      </g>
+      {/* price history: every change kept, never overwritten */}
+      <g transform="translate(150,40)">
+        <text x="0" y="8" fontSize="8" fill="#A89A7E" fontFamily="monospace">price history</text>
+        <path d="M0 52 H34 V40 H70 V46 H140" fill="none" stroke={INK} strokeOpacity="0.55" strokeWidth="2" />
+        {[[0, 52], [34, 40], [70, 46]].map(([x, y]) => (
+          <circle key={x} cx={x} cy={y} r="3.5" fill={AMBER} />
+        ))}
+        <line x1="0" y1="64" x2="140" y2="64" stroke="#E0D4B8" strokeWidth="1.2" />
+      </g>
+      {/* the property's videos, queued as scheduled posts */}
+      <g transform="translate(150,118)">
+        {[0, 1, 2].map((i) => (
+          <g key={i} transform={`translate(${i * 48},0)`} style={breathe(3.4 + i * 0.4, i * 0.3)}>
+            <rect width="40" height="42" rx="6" fill="#FFFDF8" stroke={i === 0 ? AMBER : "#E0D4B8"} strokeWidth="1.4" />
+            <path d="M16 13 L27 20 L16 27 Z" fill={i === 0 ? AMBER : "#E0D4B8"} />
+            <rect x="8" y="33" width={i === 0 ? 24 : 16} height="4" rx="2" fill={i === 0 ? "#2E7D44" : "#E0D4B8"} />
+          </g>
+        ))}
+      </g>
+    </ArtFrame>
+  );
+}
+
 const ART: Record<ArtKey, () => JSX.Element> = {
   radar: Radar,
   flow: Flow,
@@ -709,6 +748,7 @@ const ART: Record<ArtKey, () => JSX.Element> = {
   kallpa: Kallpa,
   tupu: Tupu,
   rccplus: Rccplus,
+  wasi: Wasi,
 };
 
 export function CardArt({ art, className }: { art: ArtKey; className?: string }) {

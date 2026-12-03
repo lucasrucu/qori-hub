@@ -62,8 +62,8 @@ before editing it:
   contractor" and the projects are described by industry, never by name.
 - The project scale anchors are written once, in `SCALE`, and reused everywhere. Never restate
   them in a different form on another page.
-- A project card has to link somewhere: a live URL, a public repo, or a case-study page. The two
-  private builds (Kallpa, RCCPlus) are the exceptions and carry a `status` chip that says so.
+- A project card has to link somewhere: a live URL, a public repo, or a case-study page. The
+  private builds (Kallpa, Wasi, RCCPlus) are the exceptions and carry a `status` chip that says so.
 - RCCPlus is shown by capability only: what it does for its users, never code, internals or how it
   works.
 - `IN_BUILD` is empty by design and renders nothing while it is empty. An entry needs a real state
