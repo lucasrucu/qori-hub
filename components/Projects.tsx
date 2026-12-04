@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { CardArt } from "@/components/CardArt";
@@ -29,6 +30,20 @@ const ACCENTS = {
   },
 } as const;
 
+export function ProjectImage({ image, compact = false }: { image: NonNullable<Project["image"]>; compact?: boolean }) {
+  return (
+    <div className={`relative bg-[#11181b] ${compact ? "aspect-[16/10]" : "aspect-[16/9]"}`}>
+      <Image
+        src={image.src}
+        alt={image.alt}
+        fill
+        sizes="(min-width: 1024px) 200px, (min-width: 640px) 270px, 56vw"
+        className="object-contain"
+      />
+    </div>
+  );
+}
+
 // The card used for products and case studies, on the home page and at the top
 // of /projects. Only a true flagship (project.flagship) gets the badge +
 // border-beam; any other card shows its `status` in the same chip slot.
@@ -39,9 +54,10 @@ export function ProjectCard({ project }: { project: Project }) {
     <article
       className={`group relative flex h-full flex-col overflow-hidden rounded-lg border bg-card transition-shadow ${accent.card}`}
     >
-      {/* Bespoke coded artwork: one consistent system, no screenshots. */}
       <div className="border-b border-border">
-        {project.art ? (
+        {project.image ? (
+          <ProjectImage image={project.image} />
+        ) : project.art ? (
           <CardArt art={project.art} className="aspect-[16/9]" />
         ) : (
           <div className="aspect-[16/9] w-full bg-secondary" />

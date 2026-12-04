@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { ArrowLeft, CalendarClock, Code2, MonitorSmartphone, Search, ShieldCheck, Workflow } from "lucide-react";
 
 import { AmaruRecordDemo, AmaruSplitDemo } from "@/components/AmaruMotion";
-import { CardArt } from "@/components/CardArt";
 import { Eyebrow } from "@/components/Eyebrow";
 import { QoriMark } from "@/components/QoriMark";
 import { SiteContact } from "@/components/SiteContact";
@@ -49,33 +49,39 @@ export default function AmaruPage() {
       <main id="main">
         {/* Hero */}
         <section className="border-b border-border">
-          <div className="mx-auto grid max-w-5xl items-center gap-12 px-6 py-20 sm:py-24 md:grid-cols-[1.4fr_1fr]">
-            <div>
-              <Eyebrow>{AMARU.eyebrow}</Eyebrow>
-              <h1 className="mt-6 text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+          <div className="mx-auto grid max-w-6xl items-center gap-8 px-6 py-12 sm:py-16 lg:gap-0">
+            <div className="lg:z-10 lg:col-start-1 lg:row-start-1 lg:ml-8 lg:w-[27.5%] lg:text-white">
+              <div className="lg:[&_.text-muted-foreground]:text-white/80">
+                <Eyebrow>{AMARU.eyebrow}</Eyebrow>
+              </div>
+              <h1 className="mt-6 text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-white">
                 {AMARU.name}
               </h1>
-              <p className="mt-4 text-xl text-foreground/90">{AMARU.tagline}</p>
-              <p className="mt-6 max-w-xl text-lg text-muted-foreground">{AMARU.intro}</p>
-              <div className="mt-6 flex flex-wrap items-center gap-3">
-                <p className="inline-flex items-center gap-2 rounded-full border border-primary/50 px-3 py-1 text-xs font-medium text-primary">
-                  <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
+              <p className="mt-4 text-xl text-foreground/90 lg:text-white/90">{AMARU.tagline}</p>
+              <p className="mt-5 max-w-xl text-lg text-muted-foreground lg:text-base lg:text-white/80">{AMARU.intro}</p>
+              <div className="mt-5 flex flex-wrap items-center gap-3">
+                <p className="inline-flex items-center gap-2 rounded-full border border-primary/50 px-3 py-1 text-xs font-medium text-primary lg:border-white/35 lg:text-white">
+                  <span className="h-1.5 w-1.5 rounded-full bg-primary lg:bg-white" aria-hidden="true" />
                   {AMARU.status}
                 </p>
                 <a
                   href="/otto"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground lg:border-white/35 lg:text-white/90 lg:hover:bg-white/15"
                 >
                   <ArrowLeft className="h-3 w-3" aria-hidden="true" />
                   Otto was v1
                 </a>
               </div>
             </div>
-            {/* The coded card artwork, reused at hero size: the app on the left
-                feeding a queue into a router and its specialist agents. */}
-            <div className="mx-auto w-full max-w-sm overflow-hidden rounded-xl border border-border md:mx-0">
-              <CardArt art="amaru" />
-            </div>
+            <Image
+              src="/images/projects/amaru/hero.webp"
+              alt="Amaru’s week planner on a laptop and phone, populated with a sample schedule"
+              width={2400}
+              height={1350}
+              sizes="(min-width: 1152px) 1104px, calc(100vw - 48px)"
+              priority
+              className="h-auto w-full rounded-xl border border-border lg:col-start-1 lg:row-start-1"
+            />
           </div>
         </section>
 

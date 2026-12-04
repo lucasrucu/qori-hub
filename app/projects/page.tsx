@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { CardArt } from "@/components/CardArt";
 import { Eyebrow } from "@/components/Eyebrow";
-import { ProjectCard } from "@/components/Projects";
+import { ProjectCard, ProjectImage } from "@/components/Projects";
 import { QoriMark } from "@/components/QoriMark";
 import { SiteContact } from "@/components/SiteContact";
 import { FEATURED_PROJECTS, IN_BUILD, MORE_PROJECTS, PRODUCTS, SECTIONS, type Project } from "@/lib/profile";
@@ -32,7 +32,11 @@ function CompactCard({ project }: { project: Project }) {
       className={`group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition-colors ${hover}`}
     >
       <div className="border-b border-border">
-        {project.art ? <CardArt art={project.art} /> : null}
+        {project.image ? (
+          <ProjectImage image={project.image} compact />
+        ) : project.art ? (
+          <CardArt art={project.art} />
+        ) : null}
       </div>
       <div className="flex h-full flex-col p-4">
         <h3 translate="no" className="text-base font-semibold leading-snug text-foreground">{project.name}</h3>

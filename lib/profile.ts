@@ -228,7 +228,9 @@ export type Project = {
   // chip + border-beam treatment. Every other featured card just sits in the
   // featured grid with no badge. One word, one meaning, one card.
   flagship?: boolean;
-  // Bespoke coded card artwork (components/CardArt.tsx). One per card, no screenshots.
+  // Personal projects can use privacy-reviewed screenshot mockups.
+  image?: { src: string; alt: string };
+  // Coded card artwork for projects without an image.
   art?: ArtKey;
   // Where it stands, shown as a chip when the card is not the flagship, e.g.
   // "Live", "Private testing". This is what lets a private build (Kallpa,
@@ -268,6 +270,7 @@ export const PRODUCTS: Project[] = [
     description:
       "Kallpa pulls the day's bike session from my coach's Garmin calendar and rides it in ERG mode on a smart trainer, so the trainer holds each target and I just pedal. The HUD is a see-through strip on top of the screen, so a film plays full screen behind it while I still see the step, the time left and what comes next. The finished ride goes back to Garmin Connect.",
     tech: ["Python", "Bluetooth LE (FTMS)", "Tauri", "Garmin FIT"],
+    image: { src: "/images/projects/kallpa/card.webp", alt: "Kallpa showing the indoor ride setup and available workouts" },
     art: "kallpa",
   },
   {
@@ -290,6 +293,7 @@ export const PRODUCTS: Project[] = [
     tech: ["Python", "PySide6", "PyMuPDF", "Windows"],
     live: "https://rapidpdf.qori.land",
     repo: "https://github.com/lucasrucu/rapid-pdf",
+    image: { src: "/images/projects/rapid-pdf/card.webp", alt: "Rapid PDF open to a sample drawing in the editor" },
     art: "pages",
   },
   {
@@ -301,6 +305,7 @@ export const PRODUCTS: Project[] = [
       "Pulls US bank accounts through Plaid, reads Peruvian bank statements from PDF and brokerage holdings from CSV, and puts them in one ledger in dollars with a soles toggle. Claude reads the month and hands back a candid summary, flagged charges and action items. Invite only, with a live demo on sample data that needs no login.",
     tech: ["Next.js", "Plaid", "Claude", "Supabase", "TypeScript"],
     live: "https://finance.qori.land",
+    image: { src: "/images/projects/finance/card.webp", alt: "Financial Dashboard demo showing account totals and spending breakdowns" },
     art: "flow",
   },
   {
@@ -313,6 +318,7 @@ export const PRODUCTS: Project[] = [
     tech: ["Next.js", "Claude", "Adzuna", "Supabase", "TypeScript"],
     live: "https://career.qori.land",
     repo: "https://github.com/lucasrucu/career-agent",
+    image: { src: "/images/projects/career/card.webp", alt: "Career Agent demo showing a job match score, strengths, and gaps" },
     art: "radar",
   },
 ];
@@ -350,9 +356,10 @@ export const FEATURED_PROJECTS: Project[] = [
     context: "Personal assistant · v2, in daily use",
     tagline: "My week, my training and my money, in one installed app.",
     description:
-      "An installed web app with a week view, training and money, over a Postgres record that scheduled jobs keep current from my training calendar, my activities and my banks. Specialist agents read that record and are handed numbers already counted in SQL, so an agent chooses and never has to remember. Otto was v1. This is what I use now.",
-    tech: ["TypeScript", "Next.js", "PostgreSQL", "Supabase", "Claude"],
+      "An installed web app with a week view, training and money. Supabase Edge Functions scheduled by pg_cron keep the Postgres record current from my training calendar, activities and banks. Specialist agents read the record and use numbers already counted in SQL. Otto was v1. This is what I use now.",
+    tech: ["TypeScript", "Next.js", "PostgreSQL", "Supabase Edge Functions", "pg_cron", "Claude"],
     page: "/amaru",
+    image: { src: "/images/projects/amaru/card.webp", alt: "Amaru’s weekly training plan with sample swim, bike, run, and strength sessions" },
     art: "amaru",
   },
 ];
@@ -392,6 +399,7 @@ export const MORE_PROJECTS: Project[] = [
     tech: ["Next.js", "Supabase", "TypeScript"],
     live: "https://links.qori.land",
     repo: "https://github.com/lucasrucu/snip",
+    image: { src: "/images/projects/snip/card.webp", alt: "Snip’s link shortener and click counts for sample links" },
     art: "link",
   },
   {
