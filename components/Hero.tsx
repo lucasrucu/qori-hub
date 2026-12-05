@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 
 import { Eyebrow } from "@/components/Eyebrow";
@@ -11,8 +12,17 @@ export function Hero() {
           animated version put ~1,900 moving nodes behind a 420px mask. */}
       <DotPattern className="[mask-image:radial-gradient(420px_circle_at_30%_40%,white,transparent)]" />
 
-      <div className="relative mx-auto max-w-5xl px-6 py-20 sm:py-28">
-        <div>
+      <div className="relative mx-auto grid max-w-5xl items-center gap-6 px-6 py-16 sm:py-24 md:grid-cols-[minmax(0,1fr)_auto] md:gap-12 lg:py-28">
+        <Image
+          src="/icon.svg"
+          alt=""
+          width={160}
+          height={160}
+          className="size-12 md:col-start-2 md:row-start-1 md:size-32 lg:size-40"
+          priority
+          unoptimized
+        />
+        <div className="min-w-0 md:col-start-1 md:row-start-1">
           <Eyebrow>{QORI.eyebrow}</Eyebrow>
           <h1 className="mt-6 max-w-3xl text-balance text-5xl font-semibold tracking-tight text-foreground sm:text-7xl">
             {QORI.headline}
@@ -35,7 +45,6 @@ export function Hero() {
             </a>
           </div>
         </div>
-
       </div>
     </section>
   );

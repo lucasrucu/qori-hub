@@ -30,9 +30,6 @@ const ACCENTS = {
   },
 } as const;
 
-// object-cover on the full cards: the square renders keep the product in the middle, so filling
-// the frame crops only empty backdrop and shows the screen at nearly twice the
-// size object-contain did.
 export function ProjectImage({
   image,
   compact = false,
@@ -43,13 +40,13 @@ export function ProjectImage({
   featured?: boolean;
 }) {
   return (
-    <div className={`relative h-full bg-[#11181b] ${compact ? "aspect-[16/10]" : "aspect-[16/9]"}`}>
+    <div className={`relative w-full overflow-hidden ${compact ? "aspect-[16/10] bg-[#11181b]" : "aspect-video"} ${featured ? "bg-[#17181b] lg:h-full lg:aspect-auto" : ""}`}>
       <Image
         src={image.src}
         alt={image.alt}
         fill
         sizes={featured ? "(min-width: 1024px) 560px, 90vw" : "(min-width: 1024px) 320px, (min-width: 640px) 45vw, 90vw"}
-        className={compact ? "object-contain" : "object-cover"}
+        className={compact || featured ? "object-contain" : "object-cover"}
       />
     </div>
   );
@@ -78,7 +75,7 @@ export function ProjectCard({ project }: { project: Project }) {
         )}
       </div>
 
-      <div className={`flex h-full flex-col ${featured ? "p-6 lg:p-8" : "p-4"}`}>
+      <div className={`flex h-full min-w-0 flex-col ${featured ? "p-6 lg:h-auto lg:flex-1 lg:p-8" : "p-4"}`}>
         <div className="flex items-start justify-between gap-2">
           <h3
             translate="no"

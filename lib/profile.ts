@@ -264,6 +264,7 @@ export const PRODUCTS: Project[] = [
       "Coaches plan workouts for their athletes, see the whole group together, and send each workout to the athlete's Garmin only when they confirm it. Athletes follow the plan, answer a short check-in after each session and get a note back. In English and Spanish, open by invitation while it is in private testing.",
     tech: ["Next.js", "TypeScript", "Supabase", "Garmin Connect", "Claude API"],
     live: "https://tupu.qori.land",
+    image: { src: "/images/projects/tupu/card.webp", alt: "Tupu showing a coach’s weekly calendar beside an athlete’s post-workout check-in" },
     art: "tupu",
   },
   {
@@ -274,6 +275,7 @@ export const PRODUCTS: Project[] = [
     description:
       "Every property for sale in one workspace: its price history, kept in full rather than overwritten, the people interested in it with their follow-ups, and its expenses with the receipts attached. Each property's videos are scheduled to Instagram and TikTok from the same screen, and agents can look up and update their records from Claude or ChatGPT. In a private pilot with one agency.",
     tech: ["CRM", "Social scheduling", "MCP connector", "PWA"],
+    image: { src: "/images/projects/wasi/card.webp", alt: "Wasi’s property record for a fictional apartment with its asking price and sample interior photos" },
     art: "wasi",
   },
   {
@@ -284,7 +286,7 @@ export const PRODUCTS: Project[] = [
     description:
       "Kallpa pulls the day's bike session from my coach's Garmin calendar and rides it in ERG mode on a smart trainer, so the trainer holds each target and I just pedal. The HUD is a see-through strip on top of the screen, so a film plays full screen behind it while I still see the step, the time left and what comes next. The finished ride goes back to Garmin Connect.",
     tech: ["Python", "Bluetooth LE (FTMS)", "Tauri", "Garmin FIT"],
-    image: { src: "/images/projects/kallpa/card.webp", alt: "Kallpa showing the indoor ride setup and available workouts" },
+    image: { src: "/images/projects/kallpa/card.webp", alt: "Kallpa’s ride HUD showing 240 watts, cadence, heart rate, and time left in the interval" },
     art: "kallpa",
   },
   {

@@ -35,12 +35,11 @@ export const BorderBeam = ({
   initialOffset = 0,
   borderWidth = 1.5,
 }: BorderBeamProps) => {
-  // motion/react does not read the CSS reduced-motion rule, so ask directly.
   const reduce = useReducedMotion();
-  if (reduce) return null;
   return (
     <div
-      className="pointer-events-none absolute inset-0 rounded-[inherit] border-transparent"
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 rounded-[inherit] border-transparent motion-reduce:hidden"
       style={{
         borderWidth: `${borderWidth}px`,
         WebkitMask:
@@ -63,7 +62,7 @@ export const BorderBeam = ({
           } as MotionStyle
         }
         initial={{ offsetDistance: `${initialOffset}%` }}
-        animate={{
+        animate={reduce ? undefined : {
           offsetDistance: reverse
             ? [`${100 - initialOffset}%`, `${-initialOffset}%`]
             : [`${initialOffset}%`, `${100 + initialOffset}%`],
