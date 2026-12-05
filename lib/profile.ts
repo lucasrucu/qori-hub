@@ -280,7 +280,7 @@ export const PRODUCTS: Project[] = [
     name: "Kallpa",
     context: "Indoor trainer · Windows",
     status: "Private build",
-    tagline: "My Zwift replacement: ride the coach's session while a film plays.",
+    tagline: "Ride the coach's session on a smart trainer while a film plays.",
     description:
       "Kallpa pulls the day's bike session from my coach's Garmin calendar and rides it in ERG mode on a smart trainer, so the trainer holds each target and I just pedal. The HUD is a see-through strip on top of the screen, so a film plays full screen behind it while I still see the step, the time left and what comes next. The finished ride goes back to Garmin Connect.",
     tech: ["Python", "Bluetooth LE (FTMS)", "Tauri", "Garmin FIT"],
