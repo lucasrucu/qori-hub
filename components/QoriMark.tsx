@@ -22,15 +22,6 @@ const LUCIDE: Record<Exclude<Glyph, "q">, typeof Wallet> = {
   link: Link2,
 };
 
-function QGlyph({ size }: { size: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 100 100" fill="none" aria-hidden="true">
-      <circle cx="45" cy="45" r="25" stroke="currentColor" strokeWidth="11" />
-      <line x1="51" y1="55" x2="74" y2="80" stroke="currentColor" strokeWidth="11" strokeLinecap="round" />
-    </svg>
-  );
-}
-
 export function QoriMark({
   glyph = "q",
   label,
@@ -40,6 +31,18 @@ export function QoriMark({
   label?: string;
   size?: number;
 }) {
+  // ponytail: the umbrella mark is a wordmark until the new Qori symbol is
+  // drawn (brief in docs/IMAGE-BRIEF.md); then it goes back in a tile here.
+  if (glyph === "q") {
+    return (
+      <span
+        className="font-semibold tracking-tight text-foreground"
+        style={{ fontSize: Math.round(size * 0.72), letterSpacing: "-0.03em" }}
+      >
+        {label ?? "Qori"}
+      </span>
+    );
+  }
   return (
     <span className="inline-flex items-center gap-2.5">
       <span
@@ -47,14 +50,10 @@ export function QoriMark({
         style={{ width: size, height: size }}
         aria-hidden={label ? true : undefined}
       >
-        {glyph === "q" ? (
-          <QGlyph size={Math.round(size * 0.62)} />
-        ) : (
-          (() => {
-            const Icon = LUCIDE[glyph];
-            return <Icon size={Math.round(size * 0.5)} strokeWidth={2.25} />;
-          })()
-        )}
+        {(() => {
+          const Icon = LUCIDE[glyph];
+          return <Icon size={Math.round(size * 0.5)} strokeWidth={2.25} />;
+        })()}
       </span>
       {label ? (
         <span className="text-base font-medium tracking-tight text-foreground">{label}</span>

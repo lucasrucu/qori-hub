@@ -62,7 +62,7 @@ export const SECTIONS = {
     eyebrow: "Products",
     title: "What Qori makes",
     intro:
-      "Things people can open and use, plus the two I keep private for now. Each card says where it stands.",
+      "Four products, each at a different stage. Each card says where it stands.",
   },
   work: {
     eyebrow: "Case studies",
@@ -228,6 +228,8 @@ export type Project = {
   // chip + border-beam treatment. Every other featured card just sits in the
   // featured grid with no badge. One word, one meaning, one card.
   flagship?: boolean;
+  // The one product card that spans the whole row, image beside the text.
+  featured?: boolean;
   // Personal projects can use privacy-reviewed screenshot mockups.
   image?: { src: string; alt: string };
   // Coded card artwork for projects without an image.
@@ -243,7 +245,8 @@ export type Project = {
 };
 
 // Qori's products, in display order, at the top of the home page and of
-// /projects. Things people can use first, then the two private builds.
+// /projects. Tupu leads as the featured card; the smaller builds (Financial
+// Dashboard, Career Agent) sit on the /projects shelf.
 //
 // The rule for every card: it links somewhere (a live URL, a public repo, or a
 // case-study page). Kallpa, Wasi and RCCPlus are the exceptions: private
@@ -253,6 +256,7 @@ export type Project = {
 export const PRODUCTS: Project[] = [
   {
     name: "Tupu",
+    featured: true,
     context: "tupu.qori.land",
     status: "Private testing",
     tagline: "Endurance training, shared between coach and athlete.",
@@ -261,6 +265,16 @@ export const PRODUCTS: Project[] = [
     tech: ["Next.js", "TypeScript", "Supabase", "Garmin Connect", "Claude API"],
     live: "https://tupu.qori.land",
     art: "tupu",
+  },
+  {
+    name: "Wasi",
+    context: "Real-estate workspace",
+    status: "Private pilot",
+    tagline: "A real-estate agent's listings, contacts and social posts in one place.",
+    description:
+      "Every property for sale in one workspace: its price history, kept in full rather than overwritten, the people interested in it with their follow-ups, and its expenses with the receipts attached. Each property's videos are scheduled to Instagram and TikTok from the same screen, and agents can look up and update their records from Claude or ChatGPT. In a private pilot with one agency.",
+    tech: ["CRM", "Social scheduling", "MCP connector", "PWA"],
+    art: "wasi",
   },
   {
     name: "Kallpa",
@@ -274,16 +288,6 @@ export const PRODUCTS: Project[] = [
     art: "kallpa",
   },
   {
-    name: "Wasi",
-    context: "Real-estate workspace",
-    status: "Private pilot",
-    tagline: "A real-estate agent's listings, contacts and social posts in one place.",
-    description:
-      "Every property for sale in one workspace: its price history, kept in full rather than overwritten, the people interested in it with their follow-ups, and its expenses with the receipts attached. Each property's videos are scheduled to Instagram and TikTok from the same screen, and the results come back to it. In a private pilot with one agent.",
-    tech: ["CRM", "Social scheduling", "PWA"],
-    art: "wasi",
-  },
-  {
     name: "Rapid PDF",
     context: "rapidpdf.qori.land",
     status: "Free download",
@@ -295,31 +299,6 @@ export const PRODUCTS: Project[] = [
     repo: "https://github.com/lucasrucu/rapid-pdf",
     image: { src: "/images/projects/rapid-pdf/card.webp", alt: "Rapid PDF open to a sample drawing in the editor" },
     art: "pages",
-  },
-  {
-    name: "Financial Dashboard",
-    context: "finance.qori.land",
-    status: "Live demo",
-    tagline: "Every account, every currency, one clear picture.",
-    description:
-      "Pulls US bank accounts through Plaid, reads Peruvian bank statements from PDF and brokerage holdings from CSV, and puts them in one ledger in dollars with a soles toggle. Claude reads the month and hands back a candid summary, flagged charges and action items. Invite only, with a live demo on sample data that needs no login.",
-    tech: ["Next.js", "Plaid", "Claude", "Supabase", "TypeScript"],
-    live: "https://finance.qori.land",
-    image: { src: "/images/projects/finance/card.webp", alt: "Financial Dashboard demo showing account totals and spending breakdowns" },
-    art: "flow",
-  },
-  {
-    name: "Career Agent",
-    context: "career.qori.land",
-    status: "Work in progress",
-    tagline: "An AI agent that runs a job search end to end.",
-    description:
-      "Reads your resume into a structured profile, pulls real job listings through the Adzuna API, scores how well you match each role, and drafts a tailored, ATS-friendly resume from your real experience.",
-    tech: ["Next.js", "Claude", "Adzuna", "Supabase", "TypeScript"],
-    live: "https://career.qori.land",
-    repo: "https://github.com/lucasrucu/career-agent",
-    image: { src: "/images/projects/career/card.webp", alt: "Career Agent demo showing a job match score, strengths, and gaps" },
-    art: "radar",
   },
 ];
 
@@ -364,9 +343,34 @@ export const FEATURED_PROJECTS: Project[] = [
   },
 ];
 
-// The rest of the shelf, on /projects only: the commissioning sub-cases, the
-// two earlier assistants, and Snip.
+// The rest of the shelf, on /projects only: two smaller products, the
+// commissioning sub-cases, the two earlier assistants, and Snip.
 export const MORE_PROJECTS: Project[] = [
+  {
+    name: "Financial Dashboard",
+    context: "finance.qori.land",
+    status: "Live demo",
+    tagline: "Every account, every currency, one clear picture.",
+    description:
+      "Pulls US bank accounts through Plaid, reads Peruvian bank statements from PDF and brokerage holdings from CSV, and puts them in one ledger in dollars with a soles toggle. Claude reads the month and hands back a candid summary, flagged charges and action items. Invite only, with a live demo on sample data that needs no login.",
+    tech: ["Next.js", "Plaid", "Claude", "Supabase", "TypeScript"],
+    live: "https://finance.qori.land",
+    image: { src: "/images/projects/finance/card.webp", alt: "Financial Dashboard demo showing account totals and spending breakdowns" },
+    art: "flow",
+  },
+  {
+    name: "Career Agent",
+    context: "career.qori.land",
+    status: "Work in progress",
+    tagline: "An AI agent that runs a job search end to end.",
+    description:
+      "Reads your resume into a structured profile, pulls real job listings through the Adzuna API, scores how well you match each role, and drafts a tailored, ATS-friendly resume from your real experience.",
+    tech: ["Next.js", "Claude", "Adzuna", "Supabase", "TypeScript"],
+    live: "https://career.qori.land",
+    repo: "https://github.com/lucasrucu/career-agent",
+    image: { src: "/images/projects/career/card.webp", alt: "Career Agent demo showing a job match score, strengths, and gaps" },
+    art: "radar",
+  },
   {
     name: "NoE Toolkit",
     context: "Industrial commissioning · sub-case",

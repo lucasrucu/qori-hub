@@ -1,6 +1,5 @@
 import { ArrowRight, Mail } from "lucide-react";
 
-import { Avatar } from "@/components/Avatar";
 import { GitHubIcon, LinkedInIcon } from "@/components/BrandIcons";
 import { PROFILE, SOCIALS } from "@/lib/profile";
 
@@ -48,11 +47,6 @@ export function SiteContact({ accent }: { accent?: "experience" | "quorum" }) {
           className={`flex flex-col gap-7 rounded-xl border bg-card p-7 sm:p-8 md:flex-row md:items-center md:justify-between ${a.ring}`}
         >
           <div className="flex items-center gap-4">
-            <div className="h-14 w-14 shrink-0 overflow-hidden rounded-full border border-border bg-secondary sm:h-16 sm:w-16">
-              {/* Scaled up a touch: the mascot's own artboard has margin
-                  around the orb, which reads as an empty ring at this size. */}
-              <Avatar className="scale-[1.32]" />
-            </div>
             <div>
               <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
                 Built by

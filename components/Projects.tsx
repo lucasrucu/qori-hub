@@ -30,15 +30,26 @@ const ACCENTS = {
   },
 } as const;
 
-export function ProjectImage({ image, compact = false }: { image: NonNullable<Project["image"]>; compact?: boolean }) {
+// object-cover on the full cards: the square renders keep the product in the middle, so filling
+// the frame crops only empty backdrop and shows the screen at nearly twice the
+// size object-contain did.
+export function ProjectImage({
+  image,
+  compact = false,
+  featured = false,
+}: {
+  image: NonNullable<Project["image"]>;
+  compact?: boolean;
+  featured?: boolean;
+}) {
   return (
-    <div className={`relative bg-[#11181b] ${compact ? "aspect-[16/10]" : "aspect-[16/9]"}`}>
+    <div className={`relative h-full bg-[#11181b] ${compact ? "aspect-[16/10]" : "aspect-[16/9]"}`}>
       <Image
         src={image.src}
         alt={image.alt}
         fill
-        sizes="(min-width: 1024px) 200px, (min-width: 640px) 270px, 56vw"
-        className="object-contain"
+        sizes={featured ? "(min-width: 1024px) 560px, 90vw" : "(min-width: 1024px) 320px, (min-width: 640px) 45vw, 90vw"}
+        className={compact ? "object-contain" : "object-cover"}
       />
     </div>
   );
@@ -50,23 +61,29 @@ export function ProjectImage({ image, compact = false }: { image: NonNullable<Pr
 export function ProjectCard({ project }: { project: Project }) {
   const accent = ACCENTS[project.accent ?? "default"];
   const chip = project.flagship ? "Flagship" : project.status;
+  const featured = project.featured;
   return (
     <article
-      className={`group relative flex h-full flex-col overflow-hidden rounded-lg border bg-card transition-shadow ${accent.card}`}
+      className={`group relative flex h-full flex-col overflow-hidden rounded-lg border bg-card transition-shadow ${accent.card} ${
+        featured ? "sm:col-span-2 lg:col-span-3 lg:flex-row" : ""
+      }`}
     >
-      <div className="border-b border-border">
+      <div className={`border-b border-border ${featured ? "lg:w-[58%] lg:shrink-0 lg:border-b-0 lg:border-r" : ""}`}>
         {project.image ? (
-          <ProjectImage image={project.image} />
+          <ProjectImage image={project.image} featured={featured} />
         ) : project.art ? (
-          <CardArt art={project.art} className="aspect-[16/9]" />
+          <CardArt art={project.art} className={`aspect-[16/9] ${featured ? "lg:h-full" : ""}`} />
         ) : (
           <div className="aspect-[16/9] w-full bg-secondary" />
         )}
       </div>
 
-      <div className="flex h-full flex-col p-4">
+      <div className={`flex h-full flex-col ${featured ? "p-6 lg:p-8" : "p-4"}`}>
         <div className="flex items-start justify-between gap-2">
-          <h3 translate="no" className="text-base font-semibold leading-snug text-foreground">
+          <h3
+            translate="no"
+            className={`font-semibold leading-snug text-foreground ${featured ? "text-2xl tracking-tight" : "text-base"}`}
+          >
             {project.name}
           </h3>
           {chip ? (
@@ -82,10 +99,14 @@ export function ProjectCard({ project }: { project: Project }) {
         {project.context ? (
           <p className="mt-0.5 font-mono text-xs text-muted-foreground">{project.context}</p>
         ) : null}
-        <p className="mt-2 text-sm font-medium leading-snug text-foreground/90">{project.tagline}</p>
+        <p
+          className={`mt-2 font-medium leading-snug text-foreground/90 ${featured ? "text-lg" : "text-sm"}`}
+        >
+          {project.tagline}
+        </p>
         {/* Clamp only when a page holds the rest; otherwise this is all there is. */}
         <p
-          className={`mt-1.5 text-[13px] leading-relaxed text-muted-foreground ${
+          className={`mt-1.5 leading-relaxed text-muted-foreground ${featured ? "text-sm" : "text-[13px]"} ${
             project.page ? "line-clamp-3" : ""
           }`}
         >
