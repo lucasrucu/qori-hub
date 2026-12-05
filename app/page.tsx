@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { About } from "@/components/About";
 import { Experience } from "@/components/Experience";
 import { Hero } from "@/components/Hero";
+import { Interests } from "@/components/Interests";
 import { Nav } from "@/components/Nav";
 import { Projects } from "@/components/Projects";
 import { Research } from "@/components/Research";
@@ -31,6 +32,7 @@ export default function HomePage() {
         <Projects id="products" items={PRODUCTS} copy={SECTIONS.products} />
         <Projects id="work" items={FEATURED_PROJECTS} copy={SECTIONS.work} showAllLink tinted />
         <About />
+        <Interests />
         <Experience />
         <Research />
       </main>
