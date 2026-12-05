@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 96 96">
+  <title>Qori</title>
+  <style>
+    .glyph { transform-origin: 48px 48px; animation: settle 2.4s infinite ease-in-out; }
+    @keyframes settle {
+      0%, 20%, 58%, 100% { transform: scale(1); }
+      35% { transform: scale(1.075); }
+      47% { transform: scale(.97); }
+    }
+    @media (prefers-reduced-motion: reduce) { .glyph { animation: none; } }
+  </style>
+  <rect width="96" height="96" rx="23.04" fill="#F1AE04" />
+  <g class="glyph"><path d="M22 29 42 19 63 22 66 32 44 44 27 41Z M69 28 79 45 70 65 52 77 50 50 70 39Z M18 40 24 48 43 51 45 77 27 70 17 55Z" fill="#251E18" /></g>
+</svg>

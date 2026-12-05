@@ -10,6 +10,7 @@
      Snip               -> "Snip"                / "Short links, click tracking, yours." */
 
 import { ImageResponse } from "next/og";
+import { qoriSymbolPath } from "@/lib/qori-symbol";
 
 export const runtime = "edge";
 export const alt = "Qori";
@@ -35,10 +36,9 @@ export default function OpengraphImage() {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 28 }}>
-          <svg width="96" height="96" viewBox="0 0 512 512">
-            <rect width="512" height="512" rx="123" fill="#F1AE04" />
-            <circle cx="231" cy="231" r="128" fill="none" stroke="#251E18" strokeWidth="56" />
-            <line x1="261" y1="282" x2="379" y2="410" stroke="#251E18" strokeWidth="56" strokeLinecap="round" />
+          <svg width="96" height="96" viewBox="0 0 96 96">
+            <rect width="96" height="96" rx="23.04" fill="#F1AE04" />
+            <path d={qoriSymbolPath} fill="#251E18" />
           </svg>
           <div style={{ fontSize: 40, color: "#8A8073" }}>qori.land</div>
         </div>
