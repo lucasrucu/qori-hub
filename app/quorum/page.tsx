@@ -9,7 +9,8 @@ import {
   QuorumHero,
   QuorumIsolationArt,
 } from "@/components/QuorumMotion";
-import { QoriMark } from "@/components/QoriMark";
+import { Nav } from "@/components/Nav";
+import { ProjectPager } from "@/components/ProjectPager";
 import { SiteContact } from "@/components/SiteContact";
 import { PROFILE, QUORUM } from "@/lib/profile";
 
@@ -30,20 +31,7 @@ const FEATURE_ART = {
 export default function QuorumPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur">
-        <nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-          <a href="/" aria-label="Qori home" className="inline-flex">
-            <QoriMark glyph="q" label="Qori" />
-          </a>
-          <a
-            href="/projects"
-            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            All work
-          </a>
-        </nav>
-      </header>
+      <Nav />
 
       <main id="main">
         {/* Hero: Quorum's deep navy, its own brand. */}
@@ -220,12 +208,16 @@ export default function QuorumPage() {
             <div className="mt-6 max-w-3xl">
               <p className="text-lg leading-relaxed text-foreground/80">{QUORUM.status}</p>
               <p className="mt-4 text-sm text-muted-foreground">
-                It is here because it was a real build and a real thing to learn from, not because
-                it is running. The work moved to{" "}
-                <a href="/otto" className="text-primary hover:underline">
+                It is here because it was a real build and a real thing to learn from. See what came
+                next:{" "}
+                <a href="/otto" className="text-foreground underline underline-offset-4">
                   Otto
+                </a>{" "}
+                and{" "}
+                <a href="/amaru" className="text-foreground underline underline-offset-4">
+                  Amaru
                 </a>
-                , and from there to Amaru, the assistant in use now.
+                .
               </p>
             </div>
           </div>
@@ -249,11 +241,12 @@ export default function QuorumPage() {
                 className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-quorum px-5 py-2.5 text-sm font-medium text-quorum-foreground transition-opacity hover:opacity-90"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                Back to all work
+                See all projects
               </a>
             </div>
           </div>
         </section>
+        <ProjectPager slug="quorum" />
       </main>
 
       <SiteContact accent="quorum" />

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import { RESEARCH } from "@/lib/profile";
+import { PROJECTS, RESEARCH } from "@/lib/profile";
 
 const SITE_URL = "https://qori.land";
 
@@ -26,5 +26,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "yearly",
   }));
 
-  return [...staticRoutes, ...researchRoutes];
+  const workRoutes: MetadataRoute.Sitemap = PROJECTS.filter((p) => !p.page).map((p) => ({
+    url: `${SITE_URL}/work/${p.slug}`,
+    priority: 0.7,
+    changeFrequency: "monthly",
+  }));
+
+  return [...staticRoutes, ...workRoutes, ...researchRoutes];
 }

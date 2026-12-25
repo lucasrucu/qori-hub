@@ -3,7 +3,8 @@ import { ArrowLeft, FileSignature, FileBarChart } from "lucide-react";
 
 import { Eyebrow } from "@/components/Eyebrow";
 import { PimsPipelineHero, PimsReportArt, PimsSignoffArt } from "@/components/PimsMotion";
-import { QoriMark } from "@/components/QoriMark";
+import { Nav } from "@/components/Nav";
+import { ProjectPager } from "@/components/ProjectPager";
 import { SiteContact } from "@/components/SiteContact";
 import { PIMS_RFCC, PROFILE } from "@/lib/profile";
 
@@ -21,20 +22,7 @@ const PILLAR_ICONS = {
 export default function PimsRfccPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur">
-        <nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-          <a href="/" aria-label="Qori home" className="inline-flex">
-            <QoriMark glyph="q" label="Qori" />
-          </a>
-          <a
-            href="/projects"
-            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            All work
-          </a>
-        </nav>
-      </header>
+      <Nav />
 
       <main id="main">
         {/* Hero */}
@@ -192,11 +180,12 @@ export default function PimsRfccPage() {
                 className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-experience px-5 py-2.5 text-sm font-medium text-experience-foreground transition-opacity hover:opacity-90"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                Back to all work
+                See all projects
               </a>
             </div>
           </div>
         </section>
+        <ProjectPager slug="pims-rfcc" />
       </main>
 
       <SiteContact accent="experience" />

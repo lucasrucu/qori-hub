@@ -5,10 +5,8 @@ import { cn } from "@/lib/utils";
 // respecting prefers-reduced-motion through the qart-* / otto-* keyframes in
 // globals.css.
 //
-// The three tool sections use ToolFrame: a faux app-window chrome that shows the real
-// tool screenshot when one has been dropped into public/noe/, and a coded placeholder
-// scene until then. The page decides which (it can read the filesystem; this component
-// cannot), and passes `shot` only when the file exists.
+// The three tool sections use ToolFrame: a faux app window around a coded scene. The
+// real screens hold client data, so they are never shown.
 //
 // Palette (hex mirrors the HSL tokens in globals.css):
 //   amber #0F7E78   gold #1FB8AD   deep #0C5A55   ink #221C14
@@ -137,14 +135,12 @@ export function NoeLauncherHero() {
   );
 }
 
-// A faux app-window holding either a real tool screenshot or a coded placeholder.
+// A faux app window around the coded scene for one tool.
 export function ToolFrame({
   title,
-  shot,
   glyph,
 }: {
   title: string;
-  shot?: string | null;
   glyph: "doc" | "brush" | "find";
 }) {
   return (
@@ -156,21 +152,12 @@ export function ToolFrame({
         <span className="h-2.5 w-2.5 rounded-full bg-[#14857C]" aria-hidden="true" />
         <span className="ml-2 font-mono text-xs text-muted-foreground">{title}</span>
       </div>
-      {shot ? (
-        // Real captures are ~1.87:1; show the whole window (object-contain) on a dark
-        // backdrop that matches the app's theme, so nothing is cropped or off-center.
-        <div className="flex aspect-[16/9] w-full items-center justify-center overflow-hidden bg-[#1e1e2e]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={shot} alt={`${title} screenshot`} className="block h-full w-full object-contain" />
-        </div>
-      ) : (
-        <ToolPlaceholder glyph={glyph} />
-      )}
+      <ToolPlaceholder glyph={glyph} />
     </div>
   );
 }
 
-// Coded placeholder scene per tool, used until the real screenshot lands.
+// The coded scene for each tool.
 function ToolPlaceholder({ glyph }: { glyph: "doc" | "brush" | "find" }) {
   return (
     <div className="relative aspect-[16/10] w-full">
@@ -232,14 +219,14 @@ function ToolPlaceholder({ glyph }: { glyph: "doc" | "brush" | "find" }) {
               <rect width="268" height="22" rx="11" fill="#FFFDF8" stroke={AMBER} strokeWidth="1.4" />
               <circle cx="16" cy="11" r="6" fill="none" stroke={AMBER} strokeWidth="2" />
               <line x1="20" y1="15" x2="26" y2="21" stroke={AMBER} strokeWidth="2" strokeLinecap="round" />
-              <text x="34" y="15" fontSize="9" fill="#A89A7E" fontFamily="monospace">4191-50-05</text>
+              <text x="34" y="15" fontSize="9" fill="#A89A7E" fontFamily="monospace">XXXX-XX</text>
             </g>
             {[0, 1, 2, 3].map((i) => (
               <g key={i} transform={`translate(40,${78 + i * 24})`}>
                 <rect x="-6" y="-12" width="252" height="20" rx="5" fill={i === 1 ? "#0F7E7820" : "transparent"} stroke={i === 1 ? AMBER : "transparent"} strokeWidth="1.2" style={i === 1 ? { animation: "otto-breathe 3s ease-in-out infinite", transformOrigin: "center", transformBox: "fill-box" } : undefined} />
                 <rect x="0" y="-7" width="13" height="11" rx="2" fill="#FFFDF8" stroke="#D9CDB2" />
                 <text x="22" y="2" fontSize="8.5" fill={i === 1 ? INK : "#A89A7E"} fontFamily="monospace">
-                  {["Area-12.vsdx", "Area-12 / page 3 · 4191-50-05", "Area-13.vsdx", "Area-14.vsdm"][i]}
+                  {["Area-12.vsdx", "Area-12 / page 3 · XXXX-XX", "Area-13.vsdx", "Area-14.vsdm"][i]}
                 </text>
               </g>
             ))}

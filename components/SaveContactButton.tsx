@@ -14,7 +14,6 @@ function buildVCard(): string {
     `FN:${PROFILE.name}`,
     `TITLE:${PROFILE.title}`,
     `EMAIL;TYPE=INTERNET:${SOCIALS.email}`,
-    `ADR;TYPE=WORK:;;${PROFILE.location};;;;`,
     "URL:https://qori.land",
     `X-SOCIALPROFILE;TYPE=linkedin:${SOCIALS.linkedin}`,
     `X-SOCIALPROFILE;TYPE=github:${SOCIALS.github}`,

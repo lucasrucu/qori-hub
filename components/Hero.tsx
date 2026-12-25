@@ -31,10 +31,10 @@ export function Hero() {
 
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <a
-              href="#products"
+              href="#work"
               className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
             >
-              See the products
+              See the work
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
             <a

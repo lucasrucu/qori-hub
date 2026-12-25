@@ -11,7 +11,7 @@
 
 function HudStage({ children }: { children: React.ReactNode }) {
   return (
-    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-border bg-gradient-to-b from-[#262019] to-[#171310] shadow-[0_18px_40px_-20px_rgba(120,80,10,0.5)] ring-1 ring-black/10">
+    <div className="relative aspect-[4/3] w-full sm:aspect-[16/10] overflow-hidden rounded-xl border border-border bg-gradient-to-b from-[#262019] to-[#171310] shadow-[0_18px_40px_-20px_rgba(120,80,10,0.5)] ring-1 ring-black/10">
       {children}
     </div>
   );

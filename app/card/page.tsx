@@ -35,7 +35,7 @@ export default function CardPage() {
         // eslint-disable-next-line react/no-danger
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd()) }}
       />
-      <main className="w-full max-w-sm">
+      <main id="main" className="w-full max-w-sm">
         <div className="rounded-2xl border border-border bg-card p-8 shadow-sm">
           <div className="flex flex-col items-center text-center">
             <div className="relative h-24 w-24 overflow-hidden rounded-full ring-4 ring-primary/20">

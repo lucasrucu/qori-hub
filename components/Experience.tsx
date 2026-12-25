@@ -1,4 +1,4 @@
-import { GraduationCap } from "lucide-react";
+import { ChevronDown, GraduationCap } from "lucide-react";
 
 import { Eyebrow } from "@/components/Eyebrow";
 import { EDUCATION, EXPERIENCE, EXPERIENCE_NOTE } from "@/lib/profile";
@@ -32,6 +32,11 @@ export function Experience() {
 
               {/* The projects inside the position. One job, several projects,
                   which is why this is a nested list and not more timeline dots. */}
+              <details className="group mt-5">
+                <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-md border border-border bg-card px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent [&::-webkit-details-marker]:hidden">
+                  <ChevronDown className="h-4 w-4 group-open:rotate-180 motion-safe:transition-transform" aria-hidden="true" />
+                  The {job.projects.length} projects inside it
+                </summary>
               <ol className="mt-5 space-y-4 border-l border-border pl-4 sm:pl-5">
                 {job.projects.map((project) => (
                   <li key={`${project.name}-${project.dates}`} className="relative">
@@ -51,13 +56,11 @@ export function Experience() {
                   </li>
                 ))}
               </ol>
+              <p className="mt-5 max-w-2xl text-sm text-muted-foreground">{EXPERIENCE_NOTE}</p>
+              </details>
             </li>
           ))}
         </ol>
-
-        {/* Says the overlaps are deliberate. Without it the nested list reads
-            as projects logged wrong rather than concurrent ones. */}
-        <p className="mt-6 max-w-2xl text-sm text-muted-foreground">{EXPERIENCE_NOTE}</p>
 
         <div className="mt-10 flex items-start gap-3 rounded-lg border border-border bg-card p-5">
           <GraduationCap className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />

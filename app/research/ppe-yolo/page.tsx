@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowLeft, ArrowUpRight, BookOpen, Calendar, Users } from "lucide-react";
+import { ArrowUpRight, BookOpen, Calendar, Users } from "lucide-react";
 import { notFound } from "next/navigation";
 
 import { Eyebrow } from "@/components/Eyebrow";
-import { QoriMark } from "@/components/QoriMark";
+import { Nav } from "@/components/Nav";
 import { SiteContact } from "@/components/SiteContact";
-import { PROFILE, RESEARCH } from "@/lib/profile";
+import { RESEARCH } from "@/lib/profile";
 import { scholarlyArticleJsonLd } from "@/lib/schema";
 
 const PAPER = RESEARCH.find((p) => p.slug === "ppe-yolo");
@@ -33,20 +33,7 @@ export default function PpeYoloResearchPage() {
         // eslint-disable-next-line react/no-danger
         dangerouslySetInnerHTML={{ __html: JSON.stringify(scholarlyArticleJsonLd(paper)) }}
       />
-      <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur">
-        <nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-          <a href="/" aria-label="Qori home" className="inline-flex">
-            <QoriMark glyph="q" label="Qori" />
-          </a>
-          <a
-            href="/#research"
-            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            Back home
-          </a>
-        </nav>
-      </header>
+      <Nav />
 
       <main id="main">
         {/* Hero */}
@@ -155,7 +142,7 @@ export default function PpeYoloResearchPage() {
                     href={paper.doiUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-primary transition-opacity hover:opacity-80"
+                    className="inline-flex items-center gap-1 text-foreground underline underline-offset-4"
                   >
                     {paper.doi}
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -175,16 +162,17 @@ export default function PpeYoloResearchPage() {
                   Read the full chapter on Springer.
                 </h2>
                 <p className="mt-1.5 text-sm text-muted-foreground">
-                  The published version, full text and figures, lives on Springer. See the rest of
-                  what {PROFILE.firstName} builds.
+                  The published version, with the full text and figures, lives on Springer.
                 </p>
               </div>
               <a
-                href="/projects"
+                href={paper.doiUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
               >
-                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                Back to all work
+                Open on Springer
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
           </div>

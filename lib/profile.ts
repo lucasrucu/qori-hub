@@ -36,13 +36,13 @@ export const PROFILE = {
   about: [
     `I build AI agents and automations that remove manual work from data-heavy industrial projects. Right now I work as a data specialist on large-scale industrial commissioning: ${SCALE.subsystems} subsystems, ${SCALE.tags} equipment tags, ${SCALE.checksheets} checksheets. The job is full of repetitive, high-stakes data work: pulling records, validating them, formatting reports, signing off readiness packages. So I automate it.`,
     "What makes the combination uncommon is the bridge. I have spent years on real industrial and commissioning sites across the U.S., Canada, Indonesia, and Peru, reading P&IDs, QC-ing equipment packages, owning the data nobody else wants to touch. I also build software. Most people in industrial data ops do not build, and most people who build have never seen a field. I do both, which means the automations I write actually fit how the work happens.",
-    "Qori is where the products live. Tupu and Kallpa come out of my own training: I race triathlon, qualified for the Age Group World Triathlon Championship 2026 in Spain, and build the tools that training needs.",
+    "Qori is where the products live. Tupu comes out of my own training: I race triathlon, represented Peru at the 2026 age-group world championship in Pontevedra, Spain, and build the tools that training needs.",
   ],
   // "Currently" chips under the about copy.
   now: [
     "Tupu, in private testing",
     "Large-scale industrial commissioning",
-    "Triathlon, age-group worlds 2026",
+    "Triathlon, sprint and Olympic distance",
   ],
 } as const;
 
@@ -53,26 +53,15 @@ export const QORI = {
   eyebrow: "Qori, by Lucas Ruiz",
   headline: "I build tools I actually use.",
   intro:
-    "Qori is the name I build and ship products under: a coaching platform for endurance athletes, an indoor trainer you can ride while a film plays, a workspace for a real-estate agent, and the software that takes manual data work off large industrial projects.",
+    "Qori is the name I build and ship products under: a coaching platform for endurance athletes, a workspace for a real-estate agent, a fast editor for big drawings, and the software that takes manual data work off large industrial projects.",
 } as const;
 
 // Section copy for the home page and /projects, kept here with the rest.
 export const SECTIONS = {
-  products: {
-    eyebrow: "Products",
-    title: "What Qori makes",
-    intro:
-      "Four products, each at a different stage. Each card says where it stands.",
-  },
   work: {
-    eyebrow: "Case studies",
-    title: "Work in the field",
-    intro:
-      "The industrial work that pays for the rest, and the assistant that runs my week. Each one has a page that shows how it works.",
-  },
-  more: {
-    eyebrow: "The rest of the shelf",
-    title: "Earlier builds and sub-cases",
+    eyebrow: "Work",
+    title: "What I have built",
+    intro: "Products, industrial tools and the things I made for myself. Each one opens a page that shows how it works.",
   },
 } as const;
 
@@ -200,7 +189,7 @@ export const RESEARCH: Publication[] = [
     venue: "Proceedings of the Computer Vision Conference (CVC) 2026, Volume 3",
     pages: "38-53",
     date: "03 June 2026",
-    authors: ["Lucas Ruiz", "Oliver Tuesta", "Abel Rosales"],
+    authors: ["Lucas Ruiz", "Oliver Tuesta", "Abel Rosales Caururu"],
     description:
       "A mobile application using computer vision (YOLO) to analyze and monitor whether workers on a manufacturing floor are wearing their required personal protective equipment (PPE). The result of roughly a year of R&D and real-plant testing in Lima, Peru.",
     doi: "10.1007/978-3-032-26217-2_4",
@@ -209,226 +198,307 @@ export const RESEARCH: Publication[] = [
   },
 ];
 
+export type ProjectKind = "Product" | "Industry" | "Personal";
+
 export type Project = {
+  // Also the folder under public/images/projects and, unless `page` says
+  // otherwise, the address: /work/<slug>.
+  slug: string;
   name: string;
-  // One-line "what it is" for the card.
+  // What sort of work it is. Shown on the card and used by the /projects filter.
+  kind: ProjectKind;
+  // Where it stands, in two or three words. Every card shows one.
+  status: string;
+  // One line: what it is. The only prose on a card.
   tagline: string;
-  // The niche-proof angle: the impressive technical truth, plainly stated.
+  // The opening paragraph on the project's own page.
   description: string;
+  // What it does, on the project's own page. Not needed when `page` is set.
+  points?: { title: string; detail: string }[];
   tech: string[];
-  // Live demo URL (public, clickable). Omit for internal/private work.
-  live?: string;
-  // Public repo. Omit for private code.
-  repo?: string;
-  // Internal showcase page on this site (e.g. Otto). Omit if not applicable.
+  // A case study written by hand. Everything else uses the shared /work/ page.
   page?: string;
-  // Short subdomain or context label shown under the title.
-  context?: string;
-  // True for the SINGLE flagship (Industrial commissioning automation only):
-  // chip + border-beam treatment. Every other featured card just sits in the
-  // featured grid with no badge. One word, one meaning, one card.
-  flagship?: boolean;
-  // The one product card that spans the whole row, image beside the text.
-  featured?: boolean;
-  // Personal projects can use privacy-reviewed screenshot mockups.
-  image?: { src: string; alt: string };
-  // Coded card artwork for projects without an image.
+  // Public links, shown on the project's own page.
+  live?: string;
+  repo?: string;
+  // Said on the page of a project with no public link, so nobody hunts for one.
+  access?: string;
+  // Alt text of the screenshot (thumb.webp on the card, card.webp on the page).
+  // Projects under client confidentiality have a drawing instead.
+  shot?: string;
   art?: ArtKey;
-  // Where it stands, shown as a chip when the card is not the flagship, e.g.
-  // "Live", "Private testing". This is what lets a private build (Kallpa,
-  // RCCPlus) sit on the shelf honestly with nothing to click.
-  status?: string;
-  // Optional per-card accent. "experience" color-codes to the teal Patina
-  // accent (commissioning-automation and its children); "quorum" to the
-  // electric agent blue. Default is Sovereign amber.
-  accent?: "experience" | "quorum";
 };
 
-// Qori's products, in display order, at the top of the home page and of
-// /projects. Tupu leads as the featured card; the smaller builds (Financial
-// Dashboard, Career Agent) sit on the /projects shelf.
+// Every project, in display order. The first HOME_COUNT are the home page; all
+// of them are on /projects. Personal and industrial work share one list, and
+// each card says which it is.
 //
-// The rule for every card: it links somewhere (a live URL, a public repo, or a
-// case-study page). Kallpa, Wasi and RCCPlus are the exceptions: private
-// builds with no public link, which is why they carry a `status` chip that
-// says so. Wasi's address is a sign-in page for a client, so it is never
-// linked. The fix for any of them is a page of its own, the way /amaru was.
-export const PRODUCTS: Project[] = [
+// The rule for every card: same frame, same fields, one link, and that link
+// goes to a page on this site. Wasi's own address is a sign-in page for a
+// client, so it is never linked. RCCPlus is capability only: what it does for
+// the people who use it, never code, internals or how it works.
+export const PROJECTS: Project[] = [
   {
+    slug: "tupu",
     name: "Tupu",
-    featured: true,
-    context: "tupu.qori.land",
+    kind: "Product",
     status: "Private testing",
     tagline: "Endurance training, shared between coach and athlete.",
     description:
-      "Coaches plan workouts for their athletes, see the whole group together, and send each workout to the athlete's Garmin only when they confirm it. Athletes follow the plan, answer a short check-in after each session and get a note back. In English and Spanish, open by invitation while it is in private testing.",
+      "A coach plans the week, the athlete trains it, and both see the same thing. Tupu is in English and Spanish, open by invitation while it is in private testing.",
+    points: [
+      { title: "Plan the whole group", detail: "Coaches plan workouts for their athletes and see everyone together on one calendar." },
+      { title: "Workouts reach the watch", detail: "Each workout goes to the athlete's Garmin only when the coach confirms it." },
+      { title: "A check-in after each session", detail: "Athletes follow the plan, answer a short check-in and get a note back from the coach." },
+    ],
     tech: ["Next.js", "TypeScript", "Supabase", "Garmin Connect", "Claude API"],
     live: "https://tupu.qori.land",
-    image: { src: "/images/projects/tupu/card.webp", alt: "Tupu showing a coach’s weekly calendar beside an athlete’s post-workout check-in" },
-    art: "tupu",
+    shot: "Tupu showing a coach's weekly calendar beside an athlete's post-workout check-in",
   },
   {
-    name: "Wasi",
-    context: "Real-estate workspace",
-    status: "Private pilot",
-    tagline: "A real-estate agent's listings, contacts and social posts in one place.",
-    description:
-      "Every property for sale in one workspace: its price history, kept in full rather than overwritten, the people interested in it with their follow-ups, and its expenses with the receipts attached. Each property's videos are scheduled to Instagram and TikTok from the same screen, and agents can look up and update their records from Claude or ChatGPT. In a private pilot with one agency.",
-    tech: ["CRM", "Social scheduling", "MCP connector", "PWA"],
-    image: { src: "/images/projects/wasi/card.webp", alt: "Wasi’s property record for a fictional apartment with its asking price and sample interior photos" },
-    art: "wasi",
-  },
-  {
-    name: "Kallpa",
-    context: "Indoor trainer · Windows",
-    status: "Private build",
-    tagline: "Ride the coach's session on a smart trainer while a film plays.",
-    description:
-      "Kallpa pulls the day's bike session from my coach's Garmin calendar and rides it in ERG mode on a smart trainer, so the trainer holds each target and I just pedal. The HUD is a see-through strip on top of the screen, so a film plays full screen behind it while I still see the step, the time left and what comes next. The finished ride goes back to Garmin Connect.",
-    tech: ["Python", "Bluetooth LE (FTMS)", "Tauri", "Garmin FIT"],
-    image: { src: "/images/projects/kallpa/card.webp", alt: "Kallpa’s ride HUD showing 240 watts, cadence, heart rate, and time left in the interval" },
-    art: "kallpa",
-  },
-  {
-    name: "Rapid PDF",
-    context: "rapidpdf.qori.land",
-    status: "Free download",
-    tagline: "A Windows PDF editor that opens a big drawing instantly.",
-    description:
-      "Most PDF editors make you wait on a large engineering drawing. Rapid PDF opens the file and nothing else: several PDFs as tabs, pages dragged between them, highlights, rectangles and lines on top, and OCR only when I ask for it. Free, open source, and the files never leave the PC.",
-    tech: ["Python", "PySide6", "PyMuPDF", "Windows"],
-    live: "https://rapidpdf.qori.land",
-    repo: "https://github.com/lucasrucu/rapid-pdf",
-    image: { src: "/images/projects/rapid-pdf/card.webp", alt: "Rapid PDF open to a sample drawing in the editor" },
-    art: "pages",
-  },
-];
-
-// The case studies, in ranked order, on the home page (as "Work in the
-// field") and on /projects. Only the first, Industrial commissioning
-// automation, is the flagship (badge + beam).
-export const FEATURED_PROJECTS: Project[] = [
-  {
-    name: "Industrial commissioning automation",
-    context: "Large industrial project · field case study",
-    tagline: "A body of automations that turned the commissioning paperwork into software.",
-    description: `On a large minerals-processing expansion, my day was repetitive, high-stakes data work across ${SCALE.subsystems} subsystems and ${SCALE.tags} equipment tags. I built a toolkit of automations plus an AI assistant that runs them. The biggest single win took the energization documents from typed by hand to generated from a template.`,
+    slug: "commissioning-automation",
+    name: "Commissioning automation",
+    kind: "Industry",
+    status: "Case study",
+    tagline: "The paperwork of a large industrial project, turned into software.",
+    description: `On a large minerals-processing expansion, my day was repetitive, high-stakes data work across ${SCALE.subsystems} subsystems and ${SCALE.tags} equipment tags. I built a toolkit of automations plus an AI assistant that runs them.`,
     tech: ["Python", "Playwright", "REST APIs", "Power BI", "AI Agents"],
     page: "/commissioning-automation",
-    flagship: true,
     art: "commissioning",
-    accent: "experience",
   },
   {
-    // Lucas approved naming it publicly. Capability only: what it does for
-    // the people who use it, never the code, the internals, or how it works.
+    slug: "wasi",
+    name: "Wasi",
+    kind: "Product",
+    status: "Private pilot",
+    tagline: "A real-estate agent's listings, contacts and posts in one place.",
+    description:
+      "Every property for sale in one workspace, with the people interested in it and everything that happened to it. In a private pilot with one agency.",
+    points: [
+      { title: "The full history", detail: "Each property keeps its price history in full rather than overwritten, and its expenses with the receipts attached." },
+      { title: "People and follow-ups", detail: "The contacts interested in a property sit beside it, with what to do next for each one." },
+      { title: "Posts from the same screen", detail: "A property's videos are scheduled to Instagram and TikTok without leaving its page." },
+      { title: "Works from an AI assistant", detail: "Agents can look up and update their records from Claude or ChatGPT." },
+    ],
+    tech: ["CRM", "Social scheduling", "MCP connector", "PWA"],
+    access: "Wasi is private while the pilot runs, so there is no public link yet.",
+    shot: "Wasi's property record for a fictional apartment with its asking price and sample interior photos",
+  },
+  {
+    slug: "rccplus",
     name: "RCCPlus",
-    context: "Commissioning work packages · 2.0",
+    kind: "Industry",
     status: "Pilot",
     tagline: "Commissioning work packages, built, tracked and filed in one place.",
     description:
-      "A tool for the document controllers on a commissioning project. It builds the work packages and their labels, tracks each package out to the field and back with a barcode scan, and files the signed pages that return into one complete package. I rebuilt it as version 2.0, now in pilot with the team.",
+      "A tool for the document controllers on a commissioning project. I rebuilt it as version 2.0, now in pilot with the team.",
+    points: [
+      { title: "Build", detail: "It builds the work packages and their labels." },
+      { title: "Track", detail: "Each package is followed out to the field and back with a barcode scan." },
+      { title: "File", detail: "The signed pages that return are filed into one complete package." },
+    ],
     tech: ["Document generation", "Barcode tracking", "PDF"],
+    access: "RCCPlus is an internal tool, so this page shows what it does and not its screens.",
     art: "rccplus",
-    accent: "experience",
   },
   {
+    slug: "rapid-pdf",
+    name: "Rapid PDF",
+    kind: "Product",
+    status: "Free download",
+    tagline: "A Windows PDF editor that opens a big drawing instantly.",
+    description:
+      "Most PDF editors make you wait on a large engineering drawing. Rapid PDF opens the file and nothing else. Free, open source, and the files never leave the PC.",
+    points: [
+      { title: "Several PDFs as tabs", detail: "Open them side by side and drag pages from one to another." },
+      { title: "Mark up on top", detail: "Highlights, rectangles and lines, drawn over the page." },
+      { title: "OCR only when asked", detail: "Nothing heavy runs until I ask for it, which is why it opens fast." },
+    ],
+    tech: ["Python", "PySide6", "PyMuPDF", "Windows"],
+    live: "https://rapidpdf.qori.land",
+    repo: "https://github.com/lucasrucu/rapid-pdf",
+    shot: "Rapid PDF open to a sample drawing in the editor",
+  },
+  {
+    slug: "amaru",
     name: "Amaru",
-    context: "Personal assistant · v2, in daily use",
+    kind: "Personal",
+    status: "In daily use",
     tagline: "My week, my training and my money, in one installed app.",
     description:
-      "An installed web app with a week view, training and money. Supabase Edge Functions scheduled by pg_cron keep the Postgres record current from my training calendar, activities and banks. Specialist agents read the record and use numbers already counted in SQL. Otto was v1. This is what I use now.",
+      "An installed web app over one written record, read by specialist agents. Otto was v1. This is what I use now.",
     tech: ["TypeScript", "Next.js", "PostgreSQL", "Supabase Edge Functions", "pg_cron", "Claude"],
     page: "/amaru",
-    image: { src: "/images/projects/amaru/card.webp", alt: "Amaru’s weekly training plan with sample swim, bike, run, and strength sessions" },
-    art: "amaru",
+    shot: "Amaru's weekly training plan with sample swim, bike, run and strength sessions",
   },
-];
-
-// The rest of the shelf, on /projects only: two smaller products, the
-// commissioning sub-cases, the two earlier assistants, and Snip.
-export const MORE_PROJECTS: Project[] = [
   {
+    slug: "kallpa",
+    name: "Kallpa",
+    kind: "Personal",
+    status: "Private build",
+    tagline: "Ride the coach's session on a smart trainer while a film plays.",
+    description:
+      "Kallpa pulls the day's bike session from my coach's Garmin calendar and rides it on a smart trainer, so the trainer holds each target and I just pedal.",
+    points: [
+      { title: "ERG mode", detail: "The trainer holds the power of each step on its own." },
+      { title: "A see-through HUD", detail: "A strip on top of the screen shows the step, the time left and what comes next while a film plays full screen behind it." },
+      { title: "The ride goes back", detail: "The finished ride is sent to Garmin Connect." },
+    ],
+    tech: ["Python", "Bluetooth LE (FTMS)", "Tauri", "Garmin FIT"],
+    access: "Kallpa is a build for my own trainer, so there is no public download.",
+    shot: "Kallpa's ride HUD showing 240 watts, cadence, heart rate and time left in the interval",
+  },
+  {
+    slug: "finance",
     name: "Financial Dashboard",
-    context: "finance.qori.land",
+    kind: "Personal",
     status: "Live demo",
     tagline: "Every account, every currency, one clear picture.",
     description:
-      "Pulls US bank accounts through Plaid, reads Peruvian bank statements from PDF and brokerage holdings from CSV, and puts them in one ledger in dollars with a soles toggle. Claude reads the month and hands back a candid summary, flagged charges and action items. Invite only, with a live demo on sample data that needs no login.",
+      "US and Peruvian accounts in one ledger, in dollars with a soles toggle. Invite only, with a live demo on sample data that needs no login.",
+    points: [
+      { title: "Accounts from everywhere", detail: "US banks through Plaid, Peruvian bank statements from PDF and brokerage holdings from CSV." },
+      { title: "A candid monthly read", detail: "Claude reads the month and hands back a summary, flagged charges and action items." },
+    ],
     tech: ["Next.js", "Plaid", "Claude", "Supabase", "TypeScript"],
     live: "https://finance.qori.land",
-    image: { src: "/images/projects/finance/card.webp", alt: "Financial Dashboard demo showing account totals and spending breakdowns" },
-    art: "flow",
+    shot: "Financial Dashboard demo showing account totals and spending breakdowns",
   },
   {
+    slug: "career",
     name: "Career Agent",
-    context: "career.qori.land",
+    kind: "Personal",
     status: "Work in progress",
     tagline: "An AI agent that runs a job search end to end.",
     description:
-      "Reads your resume into a structured profile, pulls real job listings through the Adzuna API, scores how well you match each role, and drafts a tailored, ATS-friendly resume from your real experience.",
+      "It reads a resume into a structured profile and works from that profile the whole way through.",
+    points: [
+      { title: "Real listings", detail: "Job listings come through the Adzuna API." },
+      { title: "A match score", detail: "It scores how well the profile fits each role and says where the gaps are." },
+      { title: "A tailored resume", detail: "It drafts an ATS-friendly resume for the role from real experience." },
+    ],
     tech: ["Next.js", "Claude", "Adzuna", "Supabase", "TypeScript"],
     live: "https://career.qori.land",
     repo: "https://github.com/lucasrucu/career-agent",
-    image: { src: "/images/projects/career/card.webp", alt: "Career Agent demo showing a job match score, strengths, and gaps" },
-    art: "radar",
+    shot: "Career Agent demo showing a job match score, strengths and gaps",
   },
   {
+    slug: "noe",
     name: "NoE Toolkit",
-    context: "Industrial commissioning · sub-case",
-    tagline: "The commissioning paperwork, done by three desktop tools.",
+    kind: "Industry",
+    status: "Shipped",
+    tagline: "Energization documents and drawing markup, done by three desktop tools.",
     description:
-      "A Windows toolkit that generates energization documents, batch-repaints drawings, and finds any subsystem across a huge drawing tree. The single biggest time-saver in the commissioning toolkit. Co-developed with a colleague.",
+      "A Windows toolkit that generates energization documents, batch-repaints drawings, and finds any subsystem across a huge drawing tree. Co-developed with a colleague.",
     tech: ["Python", "CustomTkinter", "Visio COM", "PyInstaller"],
     page: "/noe",
     art: "noe",
-    accent: "experience",
   },
   {
+    slug: "pims-rfcc",
     name: "PIMS & RFCC Automation",
-    context: "Industrial commissioning · sub-case",
-    tagline: "Manual report and readiness-package work, replaced with code.",
+    kind: "Industry",
+    status: "Case study",
+    tagline: "Manual reports and readiness packages, replaced with code.",
     description:
-      "Python, Playwright, and the project data-platform API doing the record collection, validation, and readiness-certificate sign-off on a large-scale industrial commissioning project.",
+      "Record collection, validation and readiness-certificate sign-off on a large-scale industrial commissioning project.",
     tech: ["Python", "Playwright", "REST APIs"],
     page: "/pims-rfcc",
     art: "pipeline",
-    accent: "experience",
   },
   {
+    slug: "snip",
     name: "Snip",
-    context: "links.qori.land",
+    kind: "Personal",
     status: "Live",
     tagline: "A personal URL shortener with click tracking.",
-    description:
-      "Paste a long link, get a short one on my own domain, and track how often it is used. A small, complete product end to end.",
+    description: "A small, complete product end to end.",
+    points: [
+      { title: "Short links on my own domain", detail: "Paste a long link and get a short one back." },
+      { title: "Click counts", detail: "Each link shows how often it is used." },
+    ],
     tech: ["Next.js", "Supabase", "TypeScript"],
     live: "https://links.qori.land",
     repo: "https://github.com/lucasrucu/snip",
-    image: { src: "/images/projects/snip/card.webp", alt: "Snip’s link shortener and click counts for sample links" },
-    art: "link",
+    shot: "Snip's link shortener and click counts for sample links",
   },
   {
+    slug: "otto",
     name: "Otto",
-    context: "Personal AI assistant · v1",
-    tagline: "The v1 assistant: voice-first, and it built this site.",
+    kind: "Personal",
+    status: "Succeeded by Amaru",
+    tagline: "The v1 assistant: voice-first, and it built the first version of this site.",
     description:
-      "A local AI assistant built on the Claude Agent SDK with a voice-driven HUD and multi-agent orchestration. Speak a command, watch an automation run: data pulls, report generation, readiness sign-offs. It built the rest of this site, and Amaru, its successor, is what I use now.",
+      "A local AI assistant built on the Claude Agent SDK with a voice-driven HUD and multi-agent orchestration.",
     tech: ["Python", "Claude Agent SDK", "Multi-agent", "Voice (STT/TTS)", "FastAPI"],
     page: "/otto",
     art: "orb",
   },
   {
+    slug: "quorum",
     name: "Quorum",
-    context: "Personal build · frozen",
+    kind: "Personal",
+    status: "Frozen",
     tagline: "A company of AI agents, run by one person.",
     description:
-      "An OS where AI agents worked as employees. An orchestrator dispatched the work, agents built in parallel inside isolated git worktrees, and a live pipeline board showed the one thing that actually needed me. It shipped real software. Frozen now, because one assistant turned out to beat a company of them.",
+      "An OS where AI agents worked as employees. Frozen, because one assistant turned out to beat a company of them.",
     tech: ["TypeScript", "Claude Agent SDK", "Next.js", "Telegram", "Git"],
     page: "/quorum",
     art: "quorum",
-    accent: "quorum",
   },
+];
+
+const HOME_COUNT = 6;
+export const HOME_PROJECTS = PROJECTS.slice(0, HOME_COUNT);
+
+export const projectHref = (p: Project) => p.page ?? `/work/${p.slug}`;
+
+// Races for the "Beyond work" section, newest big one first. The first photo of
+// each is the wide one; the rest are portraits.
+export type Race = {
+  title: string;
+  detail: string;
+  photos: { src: string; alt: string }[];
+};
+
+export const RACES: Race[] = [
+  {
+    title: "World Triathlon Championship Finals",
+    detail: "Pontevedra, Spain · September 2026 · Olympic distance, age group, for Peru",
+    photos: [
+      { src: "pontevedra-finish.webp", alt: "Lucas crossing the finish line under the World Triathlon Championship Finals arch in Pontevedra" },
+      { src: "pontevedra-swim.webp", alt: "Lucas leaving the river in his wetsuit after the swim in Pontevedra" },
+      { src: "pontevedra-bike.webp", alt: "Lucas riding over a cable-stayed bridge in Pontevedra in the Peru race suit" },
+      { src: "pontevedra-run.webp", alt: "Lucas on the blue carpet at the end of the run in Pontevedra" },
+    ],
+  },
+  {
+    title: "Peruvian National Triathlon Championship",
+    detail: "Peru · December 2026 · Sprint distance",
+    photos: [
+      { src: "nacional-finish.webp", alt: "Lucas finishing the national championship beside the Peruvian triathlon federation arch" },
+      { src: "nacional-swim.webp", alt: "Lucas running up the beach out of the swim at the national championship" },
+      { src: "nacional-bike.webp", alt: "Lucas in the bike pack at the national championship" },
+      { src: "nacional-run.webp", alt: "Lucas on the run at the national championship" },
+    ],
+  },
+  {
+    title: "Paracas Triathlon",
+    detail: "Paracas, Peru",
+    photos: [
+      { src: "tri-paracas-3.jpg", alt: "Lucas on the Paracas Triathlon awards podium" },
+      { src: "tri-paracas-4.jpg", alt: "Lucas riding in the aero position during the Paracas Triathlon bike leg" },
+      { src: "tri-paracas-2.jpg", alt: "Lucas in his wetsuit during the Paracas Triathlon" },
+      { src: "tri-paracas-1.jpg", alt: "Lucas at the Paracas Triathlon finish line" },
+    ],
+  },
+];
+
+export const INTERESTS = [
+  { title: "Triathlon", detail: "Raced the 2026 age-group world championship and won regional races in Peru." },
+  { title: "Endurance", detail: "Completed a half Ironman and a full marathon." },
+  { title: "Enduro MTB", detail: "Competitive enduro mountain biking on technical trails." },
+  { title: "Snowboarding", detail: "Off-season riding." },
 ];
 
 export type InBuildItem = {
@@ -703,7 +773,7 @@ export const PIMS_RFCC = {
     "Playwright drives the document register to export the register and download HOP files.",
     "Power Query M shapes the supporting data feeds that the reports lean on.",
     "Config-driven thresholds: the readiness cutoff and grouping rules live in one place, not in the code paths.",
-    "Runs daily against live project data, not a sandbox.",
+    "Built and run against live project data, not a sandbox.",
   ],
   // Outcome statements. Concrete, no invented numbers.
   outcomes: [
@@ -741,21 +811,18 @@ export const NOE = {
     {
       icon: "fileText",
       title: "NoE Generator",
-      shot: "/noe/generator.png",
       detail:
         "Notices of Energization have to exist for every subsystem, and writing them by hand is slow and repetitive. Give the Generator a COMM number, the subsystems, and a signer, and it produces the finished .docx from templates. This is the toolkit's biggest time-saver, and it is my collaborator's work.",
     },
     {
       icon: "paintbrush",
       title: "Drawing Plan Painter",
-      shot: "/noe/painter.png",
       detail:
         "Engineers mark up Visio drawings per subsystem and export PDFs, tediously and one shape at a time. The Painter drives Visio over COM to batch-repaint the subsystem shapes and export per-page PDFs in one pass.",
     },
     {
       icon: "search",
       title: "Drawing Finder",
-      shot: "/noe/finder.png",
       detail:
         "Finding which drawing and page a subsystem or tag lives on, across a deep folder tree, is painful. The Finder searches Visio and PDF drawings by subsystem or tag, scanning subfolders automatically, and reveals each match in Explorer.",
     },
@@ -869,11 +936,10 @@ export const EXPERIENCE_STUDY = {
       // HOLD. Not rendered, on purpose.
       //
       // Lucas wants the commissioning work reframed as "the Commissioning
-      // Suite" in his last week or two on the project (target September 2026),
-      // not before. The word "suite" appears nowhere on the site today and
-      // that stays true while `draft` is set.
+      // Suite", but only once he has approved the blurb. The word "suite"
+      // appears nowhere on the site while `draft` is set.
       //
-      // TO PUBLISH IN SEPTEMBER: Lucas approves the blurb, then the `draft`
+      // TO PUBLISH: Lucas approves the blurb, then the `draft`
       // line is deleted. Nothing else changes; the section renders it.
       // ----------------------------------------------------------------
       draft: true,

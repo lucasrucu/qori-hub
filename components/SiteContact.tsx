@@ -90,7 +90,7 @@ export function SiteContact({ accent }: { accent?: "experience" | "quorum" }) {
               ·
             </span>
             <a href="/projects" className="transition-colors hover:text-foreground">
-              All work
+              All projects
             </a>
           </p>
           <div className="-mx-3 flex items-center gap-1 text-muted-foreground">

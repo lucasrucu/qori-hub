@@ -1,12 +1,10 @@
-import { existsSync } from "node:fs";
-import { join } from "node:path";
-
 import type { Metadata } from "next";
 import { ArrowLeft, FileText, Paintbrush, Search, Users } from "lucide-react";
 
 import { Eyebrow } from "@/components/Eyebrow";
-import { NoeArchitecture, ToolFrame } from "@/components/NoeMotion";
-import { QoriMark } from "@/components/QoriMark";
+import { NoeArchitecture, NoeLauncherHero, ToolFrame } from "@/components/NoeMotion";
+import { Nav } from "@/components/Nav";
+import { ProjectPager } from "@/components/ProjectPager";
 import { SiteContact } from "@/components/SiteContact";
 import { NOE, PROFILE } from "@/lib/profile";
 
@@ -50,28 +48,10 @@ const TOOL_ICONS = {
 // Generator, Painter, Finder, so index maps cleanly to the three glyphs.
 const TOOL_GLYPHS = ["doc", "brush", "find"] as const;
 
-// The screenshots in public/noe/ may not exist yet (a teammate ships them later).
-// Only pass a shot path when the file is really there, otherwise ToolFrame falls
-// back to its coded placeholder instead of rendering a broken image.
-const hasShot = (p: string) => existsSync(join(process.cwd(), "public", p));
-
 export default function NoePage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur">
-        <nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-          <a href="/" aria-label="Qori home" className="inline-flex">
-            <QoriMark glyph="q" label="Qori" />
-          </a>
-          <a
-            href="/projects"
-            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            All work
-          </a>
-        </nav>
-      </header>
+      <Nav />
 
       <main id="main">
         {/* Hero */}
@@ -109,11 +89,7 @@ export default function NoePage() {
                 </p>
               </div>
               <div className="w-full">
-                <ToolFrame
-                  title={NOE.name}
-                  shot={hasShot("/noe/launcher.png") ? "/noe/launcher.png" : null}
-                  glyph="doc"
-                />
+                <NoeLauncherHero />
               </div>
             </div>
           </div>
@@ -173,11 +149,7 @@ export default function NoePage() {
                     className="grid items-center gap-8 md:grid-cols-2"
                   >
                     <div className={i % 2 === 1 ? "md:order-2" : undefined}>
-                      <ToolFrame
-                        title={tool.title}
-                        shot={hasShot(tool.shot) ? tool.shot : null}
-                        glyph={glyph}
-                      />
+                      <ToolFrame title={tool.title} glyph={glyph} />
                     </div>
                     <div className={i % 2 === 1 ? "md:order-1" : undefined}>
                       <Icon className="h-6 w-6 text-experience" aria-hidden="true" />
@@ -273,11 +245,12 @@ export default function NoePage() {
                 className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-experience px-5 py-2.5 text-sm font-medium text-experience-foreground transition-opacity hover:opacity-90"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                Back to all work
+                See all projects
               </a>
             </div>
           </div>
         </section>
+        <ProjectPager slug="noe" />
       </main>
 
       <SiteContact accent="experience" />

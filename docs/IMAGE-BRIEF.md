@@ -1,5 +1,8 @@
 # qori.land image brief
 
+Status: done. The images and the symbol are live. The README describes the
+current site; the layout described below is the earlier one.
+
 Work order for the images and the new symbol on qori.land. The layout and the
 copy are final; only the images change. Repository `lucasrucu/qori-hub`,
 folder `AI Playground/qori-hub`. Amaru task 1321.

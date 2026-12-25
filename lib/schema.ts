@@ -4,7 +4,7 @@
 // cite him correctly. Kept in one place so the Person node stays consistent
 // wherever it is embedded (homepage, /card, /research/*).
 
-import { PROFILE, RESEARCH, SOCIALS, type Publication } from "@/lib/profile";
+import { PROFILE, SOCIALS, type Publication } from "@/lib/profile";
 
 export const SITE_URL = "https://qori.land";
 
@@ -31,8 +31,7 @@ export function personJsonLd() {
       SOCIALS.github,
       SOCIALS.instagram,
       SOCIALS.orcid,
-      RESEARCH.find((paper) => paper.slug === "ppe-yolo")?.doiUrl,
-    ].filter((value): value is string => Boolean(value)),
+    ],
   };
 }
 

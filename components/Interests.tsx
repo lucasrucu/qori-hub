@@ -1,70 +1,51 @@
 import Image from "next/image";
 
-const interests = [
-  {
-    title: "Triathlon",
-    detail: "Qualified for the 2026 age-group world championship in Spain and won regional races in Peru.",
-  },
-  {
-    title: "Endurance",
-    detail: "Completed a half Ironman and a full marathon.",
-  },
-  {
-    title: "Enduro MTB",
-    detail: "Competitive enduro mountain biking on technical trails.",
-  },
-  {
-    title: "Snowboarding",
-    detail: "Off-season riding.",
-  },
-];
-
-const racePhotos = [
-  { id: 4, alt: "Lucas riding in the aero position during the Paracas Triathlon bike leg" },
-  { id: 1, alt: "Lucas at the Paracas Triathlon finish line" },
-  { id: 2, alt: "Lucas running in his wetsuit during the Paracas Triathlon" },
-  { id: 3, alt: "Lucas on the Paracas Triathlon awards podium" },
-];
+import { INTERESTS, RACES } from "@/lib/profile";
 
 export function Interests() {
   return (
-    <section id="interests" aria-labelledby="interests-title" className="border-b border-border">
-      <div className="mx-auto grid max-w-5xl gap-8 px-6 py-16 sm:py-20 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-14">
-        <div>
-          <h2
-            id="interests-title"
-            className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl"
-          >
-            Beyond work
-          </h2>
-          <dl className="mt-5 divide-y divide-border">
-            {interests.map(({ title, detail }) => (
-              <div key={title} className="py-3">
-                <dt className="font-medium text-foreground">{title}</dt>
-                <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">{detail}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+    <section id="racing" aria-labelledby="racing-title" className="border-b border-border">
+      <div className="mx-auto max-w-5xl px-6 py-16 sm:py-20">
+        <h2 id="racing-title" className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+          Beyond work
+        </h2>
+        <dl className="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
+          {INTERESTS.map(({ title, detail }) => (
+            <div key={title}>
+              <dt className="font-medium text-foreground">{title}</dt>
+              <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">{detail}</dd>
+            </div>
+          ))}
+        </dl>
 
-        <figure>
-          <div className="grid grid-cols-2 gap-3">
-            {racePhotos.map(({ id, alt }) => (
-              <Image
-                key={id}
-                src={`/images/interests/tri-paracas-${id}.jpg`}
-                alt={alt}
-                width={1200}
-                height={1200}
-                sizes="(min-width: 1024px) 265px, 50vw"
-                className="aspect-square w-full rounded-lg bg-secondary object-cover"
-              />
-            ))}
-          </div>
-          <figcaption className="mt-3 text-sm text-muted-foreground">
-            Paracas Triathlon, Peru
-          </figcaption>
-        </figure>
+        {RACES.map((race) => (
+          <figure key={race.title} className="mt-12">
+            <figcaption className="flex flex-col gap-x-4 sm:flex-row sm:items-baseline sm:justify-between">
+              <span className="text-lg font-medium text-foreground">{race.title}</span>
+              <span className="text-sm text-muted-foreground">{race.detail}</span>
+            </figcaption>
+            {/* One row: a wide photo and three portraits. On a phone the wide
+                one takes the full width and the portraits sit under it. */}
+            <div className="mt-4 grid grid-cols-3 gap-2 sm:gap-3 lg:grid-cols-[2.25fr_1fr_1fr_1fr]">
+              {race.photos.map(({ src, alt }, i) => (
+                <div
+                  key={src}
+                  className={`relative overflow-hidden rounded-lg bg-secondary ${
+                    i === 0 ? "col-span-3 aspect-[3/2] lg:col-span-1" : "aspect-[2/3]"
+                  }`}
+                >
+                  <Image
+                    src={`/images/interests/${src}`}
+                    alt={alt}
+                    fill
+                    sizes={i === 0 ? "(min-width: 1024px) 410px, 100vw" : "(min-width: 1024px) 182px, 33vw"}
+                    className="object-cover"
+                  />
+                </div>
+              ))}
+            </div>
+          </figure>
+        ))}
       </div>
     </section>
   );

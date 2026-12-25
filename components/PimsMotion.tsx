@@ -86,8 +86,8 @@ export function PimsPipelineHero() {
       </g>
 
       {/* Fan-out: report (up) + Aconex pull (down) */}
-      <path d="M172 92 q22 -16 44 -22" stroke={AMBER} strokeWidth="2" strokeDasharray="5 5" markerEnd="url(#pims-ah)" style={{ animation: "qart-flow 1.7s linear infinite" }} />
-      <path d="M172 108 q22 16 44 22" stroke={AMBER} strokeWidth="2" strokeDasharray="5 5" markerEnd="url(#pims-ah)" style={{ animation: "qart-flow 1.7s linear infinite" }} />
+      <path d="M172 92 q22 -16 44 -22" fill="none" stroke={AMBER} strokeWidth="2" strokeDasharray="5 5" markerEnd="url(#pims-ah)" style={{ animation: "qart-flow 1.7s linear infinite" }} />
+      <path d="M172 108 q22 16 44 22" fill="none" stroke={AMBER} strokeWidth="2" strokeDasharray="5 5" markerEnd="url(#pims-ah)" style={{ animation: "qart-flow 1.7s linear infinite" }} />
 
       {/* Report doc (top branch) */}
       <g transform="translate(220,40)">
@@ -107,8 +107,8 @@ export function PimsPipelineHero() {
       </g>
 
       {/* Converge to signed cert */}
-      <path d="M266 57 q26 18 26 38" stroke={AMBER} strokeWidth="2" strokeDasharray="5 5" markerEnd="url(#pims-ah)" style={{ animation: "qart-flow 1.9s linear infinite" }} />
-      <path d="M266 143 q26 -18 26 -38" stroke={AMBER} strokeWidth="2" strokeDasharray="5 5" markerEnd="url(#pims-ah)" style={{ animation: "qart-flow 1.9s linear infinite" }} />
+      <path d="M266 57 q26 18 26 38" fill="none" stroke={AMBER} strokeWidth="2" strokeDasharray="5 5" markerEnd="url(#pims-ah)" style={{ animation: "qart-flow 1.9s linear infinite" }} />
+      <path d="M266 143 q26 -18 26 -38" fill="none" stroke={AMBER} strokeWidth="2" strokeDasharray="5 5" markerEnd="url(#pims-ah)" style={{ animation: "qart-flow 1.9s linear infinite" }} />
 
       {/* Signed package */}
       <g transform="translate(276,76)">

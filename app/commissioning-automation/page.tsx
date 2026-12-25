@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { ArrowLeft, ArrowUpRight, Users } from "lucide-react";
 
 import { ExperienceHero, ExperienceMetaArt } from "@/components/ExperienceMotion";
-import { QoriMark } from "@/components/QoriMark";
+import { Nav } from "@/components/Nav";
+import { ProjectPager } from "@/components/ProjectPager";
 import { SiteContact } from "@/components/SiteContact";
 import { EXPERIENCE_STUDY, PROFILE } from "@/lib/profile";
 
@@ -14,26 +15,13 @@ export const metadata: Metadata = {
 
 export default function ExperiencePage() {
   const study = EXPERIENCE_STUDY;
-  // The Commissioning Suite entry is held as `draft` until Lucas writes it in
-  // September. See the note on it in lib/profile.ts.
+  // The Commissioning Suite entry is held as `draft` until Lucas approves
+  // it. See the note on it in lib/profile.ts.
   const children = study.children.filter((c) => !c.draft);
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur">
-        <nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-          <a href="/" aria-label="Qori home" className="inline-flex">
-            <QoriMark glyph="q" label="Qori" />
-          </a>
-          <a
-            href="/projects"
-            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            All work
-          </a>
-        </nav>
-      </header>
+      <Nav />
 
       <main id="main">
         {/* Hero: a deep teal band so the page opens rich, not white. */}
@@ -261,11 +249,12 @@ export default function ExperiencePage() {
                 className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-experience px-5 py-2.5 text-sm font-medium text-experience-foreground transition-opacity hover:opacity-90"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                Back to all work
+                See all projects
               </a>
             </div>
           </div>
         </section>
+        <ProjectPager slug="commissioning-automation" />
       </main>
 
       <SiteContact accent="experience" />

@@ -8,14 +8,14 @@ import { Nav } from "@/components/Nav";
 import { Projects } from "@/components/Projects";
 import { Research } from "@/components/Research";
 import { SiteContact } from "@/components/SiteContact";
-import { FEATURED_PROJECTS, PRODUCTS, SECTIONS } from "@/lib/profile";
+import { HOME_PROJECTS, SECTIONS } from "@/lib/profile";
 import { personJsonLd } from "@/lib/schema";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-// Qori first: what it makes, then the case studies, then who is behind it.
+// Qori first: the work, then who is behind it.
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -29,8 +29,7 @@ export default function HomePage() {
       <Nav />
       <main id="main">
         <Hero />
-        <Projects id="products" items={PRODUCTS} copy={SECTIONS.products} />
-        <Projects id="work" items={FEATURED_PROJECTS} copy={SECTIONS.work} showAllLink tinted />
+        <Projects id="work" items={HOME_PROJECTS} copy={SECTIONS.work} />
         <About />
         <Interests />
         <Experience />

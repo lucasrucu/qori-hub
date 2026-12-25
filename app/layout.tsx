@@ -18,7 +18,7 @@ const geistMono = localFont({
 });
 
 const DESCRIPTION =
-  "Qori is the name Lucas Ruiz builds and ships products under: Tupu, a coaching platform for endurance athletes, Kallpa, an indoor trainer you ride while a film plays, and software that takes manual data work off large industrial projects.";
+  "Qori is the name Lucas Ruiz builds and ships products under: Tupu, a coaching platform for endurance athletes, Wasi, a workspace for real-estate agents, and software that takes manual data work off large industrial projects.";
 
 // The title template names the site once; each route sets its own title and
 // its own canonical. The canonical used to live here, which made every route
