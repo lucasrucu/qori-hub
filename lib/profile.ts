@@ -23,7 +23,7 @@ export const PROFILE = {
   // Not a city on purpose. He works mining project rotations and is open to
   // roles anywhere; the employer's head office sits on the experience entry.
   // A rotation is not a base, and a city here would read as one.
-  location: "Mining project rotations · open to roles anywhere",
+  location: "Based in Lima, Peru",
   languages: "English & Spanish",
   // Hero headline, the niche stated plainly. What I do before what my title is.
   tagline: "I build AI agents and automations that kill manual work.",
@@ -34,7 +34,7 @@ export const PROFILE = {
     "Lucas Ruiz is a data and automation engineer who builds software that removes manual work from data-heavy industrial projects. He works as a data specialist on large-scale industrial commissioning, and he co-authored a peer-reviewed paper on a YOLO-based PPE monitoring system, published in the Proceedings of the Computer Vision Conference (CVC) 2026. Field engineer who builds, builder who has worked the field.",
   // About, who I am. Lead with the bridge: the thing nobody else can say.
   about: [
-    `I build AI agents and automations that remove manual work from data-heavy industrial projects. Right now I work as a data specialist on large-scale industrial commissioning: ${SCALE.subsystems} subsystems, ${SCALE.tags} equipment tags, ${SCALE.checksheets} checksheets. The job is full of repetitive, high-stakes data work: pulling records, validating them, formatting reports, signing off readiness packages. So I automate it.`,
+    `I build AI agents and automations that remove manual work from data-heavy industrial projects. On a completed mining expansion in Indonesia, I worked as a commissioning data specialist across ${SCALE.subsystems} subsystems, ${SCALE.tags} equipment tags, ${SCALE.checksheets} checksheets. The job is full of repetitive, high-stakes data work: pulling records, validating them, formatting reports, signing off readiness packages. So I automate it.`,
     "What makes the combination uncommon is the bridge. I have spent years on real industrial and commissioning sites across the U.S., Canada, Indonesia, and Peru, reading P&IDs, QC-ing equipment packages, owning the data nobody else wants to touch. I also build software. Most people in industrial data ops do not build, and most people who build have never seen a field. I do both, which means the automations I write actually fit how the work happens.",
     "Qori is where the products live. Tupu comes out of my own training: I race triathlon, represented Peru at the 2026 age-group world championship in Pontevedra, Spain, and build the tools that training needs.",
   ],
@@ -96,16 +96,16 @@ export type Experience = {
 export const EXPERIENCE: Experience[] = [
   {
     company: "Commissioning contractor",
-    role: "CMS / PIMS Data Specialist (Project Engineer)",
+    role: "Project engineering and commissioning systems",
     dates: "Dec 2022 - Present",
     // The employer's head office. Where each project happened is on the project.
     location: "Salt Lake City, UT (HQ)",
     blurb:
-      "One continuous position: joined as an Engineering Intern, then Project Engineer across six internal and site projects, and since October 2025 the CMS / PIMS Data Specialist on a large-scale mining expansion in Indonesia.",
+      "I joined as an engineering intern, moved into project engineering, and supported commissioning data on a mining expansion in Indonesia. I now support commissioning and completions on a different industrial project.",
     projects: [
       {
         name: "Mining expansion, Indonesia",
-        dates: "Oct 2025 - Present",
+        dates: "2025 to 2026",
         blurb:
           `Engineering data management on the client's PIMS platform: validated and uploaded the equipment and instrument records behind ${SCALE.tags} tags, built Python and Playwright automations that replaced manual data collection, and served as the team's primary PIMS point of contact.`,
       },
@@ -464,7 +464,7 @@ export type Race = {
 export const RACES: Race[] = [
   {
     title: "World Triathlon Championship Finals",
-    detail: "Pontevedra, Spain · September 2026 · Olympic distance, age group, for Peru",
+    detail: "Pontevedra, Spain · September 2026 · Olympic distance · 2:29:30 · 48th, ages 20–24",
     photos: [
       { src: "pontevedra-finish.webp", alt: "Lucas crossing the finish line under the World Triathlon Championship Finals arch in Pontevedra" },
       { src: "pontevedra-swim.webp", alt: "Lucas leaving the river in his wetsuit after the swim in Pontevedra" },
@@ -474,7 +474,7 @@ export const RACES: Race[] = [
   },
   {
     title: "Peruvian National Triathlon Championship",
-    detail: "Peru · December 2026 · Sprint distance",
+    detail: "Lima, Peru · December 2026 · Sprint distance · 1:09:26 · 22nd overall",
     photos: [
       { src: "nacional-finish.webp", alt: "Lucas finishing the national championship beside the Peruvian triathlon federation arch" },
       { src: "nacional-swim.webp", alt: "Lucas running up the beach out of the swim at the national championship" },
