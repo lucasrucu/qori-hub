@@ -105,7 +105,7 @@ export const EXPERIENCE: Experience[] = [
     projects: [
       {
         name: "Mining expansion, Indonesia",
-        dates: "2025 to 2026",
+        dates: "Oct 2025 - Oct 2026",
         blurb:
           `Engineering data management on the client's PIMS platform: validated and uploaded the equipment and instrument records behind ${SCALE.tags} tags, built Python and Playwright automations that replaced manual data collection, and served as the team's primary PIMS point of contact.`,
       },
