@@ -320,6 +320,23 @@ export const PROJECTS: Project[] = [
     shot: "Rapid PDF open to a sample drawing in the editor",
   },
   {
+    slug: "kallpa",
+    name: "Kallpa",
+    kind: "Product",
+    status: "Free download",
+    tagline: "Ride a workout on a smart trainer while a film plays.",
+    description:
+      "A free Windows app for indoor cycling. It holds the power of each step on a Bluetooth smart trainer and shows the numbers in a see-through window. Rides are saved on the PC.",
+    points: [
+      { title: "ERG mode", detail: "The trainer holds the power of each step on its own." },
+      { title: "A see-through HUD", detail: "The step, the time left and what comes next, on top of whatever is playing." },
+      { title: "Your files", detail: "Every ride is saved as a .fit and a .csv file on your own PC." },
+    ],
+    tech: ["Python", "Bluetooth LE (FTMS)", "Tauri", "Windows"],
+    live: "https://kallpa.qori.land",
+    shot: "Kallpa's ride HUD showing 240 watts, cadence, heart rate and time left in the interval",
+  },
+  {
     slug: "amaru",
     name: "Amaru",
     kind: "Personal",
@@ -330,23 +347,6 @@ export const PROJECTS: Project[] = [
     tech: ["TypeScript", "Next.js", "PostgreSQL", "Supabase Edge Functions", "pg_cron", "Claude"],
     page: "/amaru",
     shot: "Amaru's weekly training plan with sample swim, bike, run and strength sessions",
-  },
-  {
-    slug: "kallpa",
-    name: "Kallpa",
-    kind: "Personal",
-    status: "Private build",
-    tagline: "Ride the coach's session on a smart trainer while a film plays.",
-    description:
-      "Kallpa pulls the day's bike session from my coach's Garmin calendar and rides it on a smart trainer, so the trainer holds each target and I just pedal.",
-    points: [
-      { title: "ERG mode", detail: "The trainer holds the power of each step on its own." },
-      { title: "A see-through HUD", detail: "A strip on top of the screen shows the step, the time left and what comes next while a film plays full screen behind it." },
-      { title: "The ride goes back", detail: "The finished ride is sent to Garmin Connect." },
-    ],
-    tech: ["Python", "Bluetooth LE (FTMS)", "Tauri", "Garmin FIT"],
-    access: "Kallpa is a build for my own trainer, so there is no public download.",
-    shot: "Kallpa's ride HUD showing 240 watts, cadence, heart rate and time left in the interval",
   },
   {
     slug: "finance",
