@@ -3,9 +3,10 @@ import { ArrowLeft, ArrowUpRight, Users } from "lucide-react";
 
 import { ExperienceHero, ExperienceMetaArt } from "@/components/ExperienceMotion";
 import { Nav } from "@/components/Nav";
+import { Odometer } from "@/components/Odometer";
 import { ProjectPager } from "@/components/ProjectPager";
 import { SiteContact } from "@/components/SiteContact";
-import { EXPERIENCE_STUDY, PROFILE } from "@/lib/profile";
+import { EXPERIENCE_STUDY, PROFILE, pictureName } from "@/lib/profile";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/commissioning-automation" },
@@ -54,7 +55,7 @@ export default function ExperiencePage() {
                   {study.context}
                 </p>
               </div>
-              <div className="w-full">
+              <div className="w-full" style={pictureName("commissioning-automation")}>
                 <ExperienceHero />
               </div>
             </div>
@@ -79,7 +80,7 @@ export default function ExperiencePage() {
               {study.scale.map((s) => (
                 <div key={s.label} className="rounded-xl border border-border bg-card p-6">
                   <p className="text-3xl font-semibold tracking-tight text-experience sm:text-4xl">
-                    {s.value}
+                    <Odometer value={s.value} />
                   </p>
                   <p className="mt-2 text-sm text-muted-foreground">{s.label}</p>
                 </div>

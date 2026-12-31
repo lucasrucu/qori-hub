@@ -98,6 +98,23 @@
   40%, 100% { width: 11.5rem; }
 }
 
+/* Digits rolling into place (components/Odometer.tsx). */
+@keyframes odometer {
+  from { transform: translateY(500%); }
+}
+
+/* A card's picture grows into its page's picture and back. Browsers without
+   cross-document view transitions just load the next page. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-group(*) {
+    animation-duration: 300ms;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+
 /* Respect reduced-motion: freeze the loops in a sensible resting state. */
 @media (prefers-reduced-motion: reduce) {
   [class*="amaru-chip"],

@@ -12,7 +12,7 @@ import {
 import { Nav } from "@/components/Nav";
 import { ProjectPager } from "@/components/ProjectPager";
 import { SiteContact } from "@/components/SiteContact";
-import { PROFILE, QUORUM } from "@/lib/profile";
+import { PROFILE, QUORUM, pictureName } from "@/lib/profile";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/quorum" },
@@ -79,7 +79,7 @@ export default function QuorumPage() {
                   ))}
                 </ul>
               </div>
-              <div className="w-full">
+              <div className="w-full" style={pictureName("quorum")}>
                 <QuorumHero />
                 <p className="mt-4 text-center font-mono text-[11px] uppercase tracking-widest text-quorum-bright/70">
                   {QUORUM.pitch}

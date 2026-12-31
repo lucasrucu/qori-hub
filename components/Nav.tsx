@@ -33,7 +33,8 @@ export function Nav() {
 
   const link = "shrink-0 border-b-2 py-2 transition-colors hover:text-foreground";
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur">
+    // Its own transition layer, so a growing picture passes under it.
+    <header style={{ viewTransitionName: "site-header" }} className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur">
       <nav className="mx-auto flex max-w-5xl items-center gap-5 px-6 py-3">
         <a href="/" aria-label="Qori home" className="mr-auto inline-flex shrink-0">
           <QoriMark glyph="q" size={28} />

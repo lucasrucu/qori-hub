@@ -1,30 +1,68 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 
 import { CardArt } from "@/components/CardArt";
 import { Eyebrow } from "@/components/Eyebrow";
-import { projectHref, type Project } from "@/lib/profile";
+import { Stagger } from "@/components/Stagger";
+import { pictureName, projectHref, type Project } from "@/lib/profile";
 
-// The one frame every project picture sits in: same backdrop, same inset, same
-// proportions, whether the picture is a screenshot or a drawing. Drawings hold
-// still here so no card moves while its neighbours do not.
+// The one frame every project picture sits in: same light backdrop, same inset,
+// same proportions, whether the picture is a screenshot or a drawing. Drawings
+// hold still here so no card moves while its neighbours do not.
 export function ProjectFrame({ project }: { project: Project }) {
+  const lift =
+    "motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:-translate-y-1.5";
   return (
-    <div className="overflow-hidden bg-[#221C14] px-5 pt-5">
-      <div className="relative aspect-[16/10] overflow-hidden rounded-t-md shadow-[0_8px_24px_rgba(0,0,0,0.45)] motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:-translate-y-1.5">
-        {project.shot ? (
-          <Image
-            src={`/images/projects/${project.slug}/thumb.webp`}
-            alt={project.shot}
-            fill
-            sizes="(min-width: 1024px) 300px, (min-width: 640px) 45vw, 90vw"
-            className="object-cover object-top"
-          />
-        ) : project.art ? (
-          <CardArt art={project.art} className="[&_*]:!animate-none" />
-        ) : null}
+    <div className="overflow-hidden border-b border-border bg-secondary px-5 pt-5">
+      <div className="relative aspect-[16/10]">
+        {project.whole ? (
+          <div style={pictureName(project.slug)} className={`absolute inset-x-0 bottom-5 top-0 ${lift}`}>
+            <WindowShot project={project} sizes="(min-width: 1024px) 300px, (min-width: 640px) 45vw, 90vw" />
+          </div>
+        ) : (
+          <div
+            style={pictureName(project.slug)}
+            className={`absolute inset-0 overflow-hidden rounded-t-md border border-b-0 border-border bg-card shadow-[0_10px_28px_-14px_rgba(120,80,10,0.4)] ${lift}`}
+          >
+            {project.shot ? (
+              <Image
+                src={`/images/projects/${project.slug}/thumb.webp`}
+                alt={project.shot}
+                fill
+                sizes="(min-width: 1024px) 300px, (min-width: 640px) 45vw, 90vw"
+                className="object-cover object-top"
+              />
+            ) : project.art ? (
+              <CardArt art={project.art} className="[&_*]:!animate-none" />
+            ) : null}
+          </div>
+        )}
       </div>
     </div>
+  );
+}
+
+// The screenshot's own windows, cut out of their backdrop, shown whole. The
+// shadow follows their outline. Fills its parent.
+export function WindowShot({
+  project,
+  sizes,
+  priority,
+}: {
+  project: Project;
+  sizes: string;
+  priority?: boolean;
+}) {
+  return (
+    <Image
+      src={`/images/projects/${project.slug}/window.webp`}
+      alt={project.shot ?? ""}
+      fill
+      sizes={sizes}
+      priority={priority}
+      className="object-contain drop-shadow-[0_10px_16px_rgba(120,80,10,0.22)]"
+    />
   );
 }
 
@@ -57,13 +95,21 @@ export function ProjectCard({ project }: { project: Project }) {
   );
 }
 
-export function ProjectGrid({ items }: { items: Project[] }) {
+export function ProjectGrid({
+  items,
+  wrap,
+}: {
+  items: Project[];
+  // /projects wraps each card so it can move when the filter changes.
+  wrap?: (card: ReactNode, key: string) => ReactNode;
+}) {
   return (
-    <div className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {items.map((project) => (
-        <ProjectCard key={project.slug} project={project} />
-      ))}
-    </div>
+    <Stagger className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map((project) => {
+        const card = <ProjectCard key={project.slug} project={project} />;
+        return wrap ? wrap(card, project.slug) : card;
+      })}
+    </Stagger>
   );
 }
 

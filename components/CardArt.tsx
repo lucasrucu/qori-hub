@@ -152,15 +152,15 @@ function Flow() {
   );
 }
 
-// Otto: the gold orb with rotating rings on a dark HUD.
+// Otto: the gold orb with rotating rings on a quiet HUD.
 function Orb() {
   return (
-    <ArtFrame title="Otto voice orb" dark>
+    <ArtFrame title="Otto voice orb">
       <g transform="translate(160,100)">
         <circle
           r="62"
           fill="none"
-          stroke="#F1AE0440"
+          stroke="#C97A0480"
           strokeWidth="1"
           strokeDasharray="3 6"
           style={spin(14)}
@@ -168,7 +168,7 @@ function Orb() {
         <circle
           r="46"
           fill="none"
-          stroke="#F1AE0430"
+          stroke="#C97A0466"
           strokeWidth="1"
           strokeDasharray="2 7"
           style={spin(10, true)}
@@ -186,7 +186,7 @@ function Orb() {
         />
         <circle cx="-7" cy="-7" r="5" fill="#FFFFFF" opacity="0.8" />
       </g>
-      <text x="160" y="182" textAnchor="middle" fontSize="9" fill="#F1AE0499" fontFamily="monospace">
+      <text x="160" y="182" textAnchor="middle" fontSize="9" fill="#7A5800" fontFamily="monospace">
         listening…
       </text>
     </ArtFrame>
@@ -342,7 +342,7 @@ function Noe() {
 }
 
 // Industrial commissioning automation: the umbrella card. A ring of automation
-// nodes feeding a central hub carrying the project's scale, on a deep teal HUD. Color-coded to
+// nodes feeding a central hub carrying the project's scale, in teal. Color-coded to
 // the experience accent, distinct from the amber cards.
 function Commissioning() {
   const nodes = [-90, -38, 14, 66, 118, 170, 222, 274];
@@ -350,10 +350,9 @@ function Commissioning() {
   const cy = 100;
   const r = 64;
   return (
-    <ArtFrame title="A toolkit of automations across the project's equipment tags" dark>
-      <rect width="320" height="200" fill="#0A2A28" />
+    <ArtFrame title="A toolkit of automations across the project's equipment tags">
       <g transform={`translate(${cx},${cy})`}>
-        <circle r={r} fill="none" stroke={`${TEAL_BRIGHT}22`} strokeWidth="1" />
+        <circle r={r} fill="none" stroke={`${TEAL}33`} strokeWidth="1" />
       </g>
       {nodes.map((a, i) => {
         const rad = (a * Math.PI) / 180;
@@ -366,7 +365,7 @@ function Commissioning() {
               y1={cy}
               x2={x}
               y2={y}
-              stroke={`${TEAL_BRIGHT}3a`}
+              stroke={`${TEAL}55`}
               strokeWidth="1.4"
               strokeDasharray="4 5"
               style={{ animation: `qart-flow ${1.4 + (i % 3) * 0.3}s linear infinite` }}
@@ -375,8 +374,8 @@ function Commissioning() {
               cx={x}
               cy={y}
               r="6.5"
-              fill="#0C3633"
-              stroke={i % 3 === 0 ? GOLD : TEAL_BRIGHT}
+              fill="#FFFDF8"
+              stroke={i % 3 === 0 ? "#C97A04" : TEAL}
               strokeWidth="1.5"
               style={{ animation: `otto-breathe ${3 + (i % 4) * 0.4}s ease-in-out ${i * 0.2}s infinite`, transformOrigin: "center", transformBox: "fill-box" }}
             />
@@ -384,14 +383,14 @@ function Commissioning() {
         );
       })}
       <g transform={`translate(${cx},${cy})`}>
-        <circle r="32" fill="#0C3633" stroke={TEAL_BRIGHT} strokeWidth="1.6" />
-        <circle r="38" fill="none" stroke={`${GOLD}55`} strokeWidth="1" strokeDasharray="3 6" style={spin(12)} />
+        <circle r="32" fill="#FFFDF8" stroke={TEAL} strokeWidth="1.6" />
+        <circle r="38" fill="none" stroke={`${AMBER}99`} strokeWidth="1" strokeDasharray="3 6" style={spin(12)} />
         {/* The scale anchor, not an hours figure. This thumbnail is the first
             thing a visitor sees, and nothing on the site states a time saved. */}
-        <text x="0" y="2" textAnchor="middle" fontSize="15" fontWeight="700" fill="#FFFFFF" fontFamily="monospace">
+        <text x="0" y="2" textAnchor="middle" fontSize="15" fontWeight="700" fill={INK} fontFamily="monospace">
           {SCALE.tags}
         </text>
-        <text x="0" y="14" textAnchor="middle" fontSize="7" fill={TEAL_BRIGHT} fontFamily="monospace">
+        <text x="0" y="14" textAnchor="middle" fontSize="7" fill={TEAL} fontFamily="monospace">
           equipment tags
         </text>
       </g>
@@ -400,10 +399,9 @@ function Commissioning() {
 }
 
 // Quorum: the agent hexagon from its brand mark: six agent nodes around an
-// orchestrator core, on the Quorum navy. Its own palette, like the mark.
+// orchestrator core, in the mark's blue and lavender.
 function Quorum() {
-  const NAVY = "#141626";
-  const PANEL = "#1B1E33";
+  const PANEL = "#FFFDF8";
   const BLUE = "#4D7CFE";
   const LAVENDER = "#8388AD";
   const cx = 160;
@@ -415,8 +413,7 @@ function Quorum() {
     return { x: cx + Math.cos(rad) * r, y: cy + Math.sin(rad) * r };
   });
   return (
-    <ArtFrame title="Six agent nodes around an orchestrator core" dark>
-      <rect width="320" height="200" fill={NAVY} />
+    <ArtFrame title="Six agent nodes around an orchestrator core">
       {/* hexagon edges, flowing */}
       {pts.map((p, i) => {
         const q = pts[(i + 1) % pts.length];
@@ -427,7 +424,7 @@ function Quorum() {
             y1={p.y}
             x2={q.x}
             y2={q.y}
-            stroke={`${LAVENDER}55`}
+            stroke={`${LAVENDER}88`}
             strokeWidth="1.3"
             strokeDasharray="4 5"
             style={{ animation: `qart-flow ${1.6 + (i % 3) * 0.3}s linear infinite` }}
@@ -442,7 +439,7 @@ function Quorum() {
           y1={p.y}
           x2={cx}
           y2={cy}
-          stroke={`${BLUE}30`}
+          stroke={`${BLUE}55`}
           strokeWidth="1.2"
           strokeDasharray="3 6"
           style={{ animation: `qart-flow ${1.4 + (i % 2) * 0.4}s linear infinite` }}
@@ -463,7 +460,7 @@ function Quorum() {
       ))}
       {/* orchestrator core */}
       <g transform={`translate(${cx},${cy})`}>
-        <circle r="30" fill="none" stroke={`${BLUE}45`} strokeWidth="1" strokeDasharray="3 6" style={spin(12)} />
+        <circle r="30" fill="none" stroke={`${BLUE}77`} strokeWidth="1" strokeDasharray="3 6" style={spin(12)} />
         <circle r="22" fill={PANEL} stroke={BLUE} strokeWidth="1.6" />
         <circle
           r="11"
@@ -471,9 +468,9 @@ function Quorum() {
           opacity="0.9"
           style={{ animation: "otto-breathe 3.2s ease-in-out infinite", transformOrigin: "center", transformBox: "fill-box" }}
         />
-        <circle cx="-3.5" cy="-3.5" r="3" fill="#FFFFFF" opacity="0.85" />
+        <circle cx="-3.5" cy="-3.5" r="3" fill={PANEL} opacity="0.85" />
       </g>
-      <text x="160" y="188" textAnchor="middle" fontSize="8" fill={`${BLUE}cc`} fontFamily="monospace">
+      <text x="160" y="188" textAnchor="middle" fontSize="8" fill="#3654B0" fontFamily="monospace">
         6 agents · 1 operator · frozen
       </text>
     </ArtFrame>

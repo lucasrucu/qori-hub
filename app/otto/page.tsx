@@ -6,7 +6,7 @@ import { OttoCommandDemo, OttoOrbDemo } from "@/components/OttoMotion";
 import { Nav } from "@/components/Nav";
 import { ProjectPager } from "@/components/ProjectPager";
 import { SiteContact } from "@/components/SiteContact";
-import { OTTO, PROFILE } from "@/lib/profile";
+import { OTTO, PROFILE, pictureName } from "@/lib/profile";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/otto" },
@@ -55,7 +55,7 @@ export default function OttoPage() {
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             </div>
-            <div className="mx-auto w-full max-w-sm md:mx-0">
+            <div className="mx-auto w-full max-w-sm md:mx-0" style={pictureName("otto")}>
               <OttoOrbDemo />
             </div>
           </div>

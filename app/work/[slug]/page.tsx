@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 
@@ -7,8 +6,9 @@ import { CardArt } from "@/components/CardArt";
 import { Eyebrow } from "@/components/Eyebrow";
 import { Nav } from "@/components/Nav";
 import { ProjectPager } from "@/components/ProjectPager";
+import { WindowShot } from "@/components/Projects";
 import { SiteContact } from "@/components/SiteContact";
-import { PROJECTS } from "@/lib/profile";
+import { pictureName, PROJECTS } from "@/lib/profile";
 
 // The page of every project that has no hand-written case study.
 const pages = PROJECTS.filter((p) => !p.page);
@@ -70,20 +70,14 @@ export default function WorkPage({ params }: Props) {
             ) : (
               <p className="mt-6 max-w-2xl text-sm text-muted-foreground">{p.access}</p>
             )}
-            <div className="mt-10 overflow-hidden rounded-lg border border-border">
-              {p.shot ? (
-                <Image
-                  src={`/images/projects/${p.slug}/card.webp`}
-                  alt={p.shot}
-                  width={1600}
-                  height={900}
-                  sizes="(min-width: 1024px) 976px, calc(100vw - 48px)"
-                  priority
-                  className="h-auto w-full"
-                />
-              ) : p.art ? (
-                <CardArt art={p.art} className="aspect-video" />
-              ) : null}
+            <div className="mt-10 rounded-lg border border-border bg-secondary p-4 sm:p-8">
+              <div style={pictureName(p.slug)} className={`relative mx-auto aspect-video ${p.whole ? "max-w-2xl" : ""}`}>
+                {p.shot ? (
+                  <WindowShot project={p} sizes="(min-width: 1024px) 912px, calc(100vw - 80px)" priority />
+                ) : p.art ? (
+                  <CardArt art={p.art} className="aspect-video rounded-md border border-border" />
+                ) : null}
+              </div>
             </div>
           </div>
         </section>
