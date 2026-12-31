@@ -227,6 +227,8 @@ export type Project = {
   // Projects under client confidentiality have a drawing instead.
   shot?: string;
   art?: ArtKey;
+  // A dark app window: its card shows it whole with light space around it.
+  whole?: boolean;
 };
 
 // Every project, in display order. The first HOME_COUNT are the home page; all
@@ -335,6 +337,7 @@ export const PROJECTS: Project[] = [
     tech: ["Python", "Bluetooth LE (FTMS)", "Tauri", "Windows"],
     live: "https://kallpa.qori.land",
     shot: "Kallpa's ride HUD showing 240 watts, cadence, heart rate and time left in the interval",
+    whole: true,
   },
   {
     slug: "amaru",
@@ -452,6 +455,10 @@ const HOME_COUNT = 6;
 export const HOME_PROJECTS = PROJECTS.slice(0, HOME_COUNT);
 
 export const projectHref = (p: Project) => p.page ?? `/work/${p.slug}`;
+
+// The same name on a card's picture and on its page's picture is what lets the
+// browser grow one into the other (see @view-transition in globals.css).
+export const pictureName = (slug: string) => ({ viewTransitionName: `project-${slug}` });
 
 // Races for the "Beyond work" section, newest big one first. The first photo of
 // each is the wide one; the rest are portraits.

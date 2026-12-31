@@ -6,7 +6,7 @@ import { PimsPipelineHero, PimsReportArt, PimsSignoffArt } from "@/components/Pi
 import { Nav } from "@/components/Nav";
 import { ProjectPager } from "@/components/ProjectPager";
 import { SiteContact } from "@/components/SiteContact";
-import { PIMS_RFCC, PROFILE } from "@/lib/profile";
+import { PIMS_RFCC, PROFILE, pictureName } from "@/lib/profile";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/pims-rfcc" },
@@ -51,7 +51,7 @@ export default function PimsRfccPage() {
                   {PIMS_RFCC.context}
                 </p>
               </div>
-              <div className="w-full">
+              <div className="w-full" style={pictureName("pims-rfcc")}>
                 <PimsPipelineHero />
               </div>
             </div>

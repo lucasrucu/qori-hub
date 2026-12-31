@@ -6,7 +6,7 @@ import { NoeArchitecture, NoeLauncherHero, ToolFrame } from "@/components/NoeMot
 import { Nav } from "@/components/Nav";
 import { ProjectPager } from "@/components/ProjectPager";
 import { SiteContact } from "@/components/SiteContact";
-import { NOE, PROFILE } from "@/lib/profile";
+import { NOE, PROFILE, pictureName } from "@/lib/profile";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/noe" },
@@ -88,7 +88,7 @@ export default function NoePage() {
                   {NOE.context}
                 </p>
               </div>
-              <div className="w-full">
+              <div className="w-full" style={pictureName("noe")}>
                 <NoeLauncherHero />
               </div>
             </div>

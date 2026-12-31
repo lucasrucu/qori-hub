@@ -7,7 +7,7 @@ import { Eyebrow } from "@/components/Eyebrow";
 import { Nav } from "@/components/Nav";
 import { ProjectPager } from "@/components/ProjectPager";
 import { SiteContact } from "@/components/SiteContact";
-import { AMARU, PROFILE } from "@/lib/profile";
+import { AMARU, pictureName, PROFILE } from "@/lib/profile";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/amaru" },
@@ -37,39 +37,40 @@ export default function AmaruPage() {
       <main id="main">
         {/* Hero */}
         <section className="border-b border-border">
-          <div className="mx-auto grid max-w-6xl items-center gap-8 px-6 py-12 sm:py-16 lg:gap-0">
-            <div className="lg:z-10 lg:col-start-1 lg:row-start-1 lg:ml-8 lg:w-[27.5%] lg:text-white">
-              <div className="lg:[&_.text-muted-foreground]:text-white/80">
-                <Eyebrow>{AMARU.eyebrow}</Eyebrow>
-              </div>
-              <h1 className="mt-6 text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-white">
+          <div className="mx-auto grid max-w-6xl items-center gap-8 px-6 py-12 sm:py-16 lg:grid-cols-[2fr_3fr]">
+            <div>
+              <Eyebrow>{AMARU.eyebrow}</Eyebrow>
+              <h1 className="mt-6 text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
                 {AMARU.name}
               </h1>
-              <p className="mt-4 text-xl text-foreground/90 lg:text-white/90">{AMARU.tagline}</p>
-              <p className="mt-5 max-w-xl text-lg text-muted-foreground lg:text-base lg:text-white/80">{AMARU.intro}</p>
+              <p className="mt-4 text-xl text-foreground/90">{AMARU.tagline}</p>
+              <p className="mt-5 max-w-xl text-lg text-muted-foreground">{AMARU.intro}</p>
               <div className="mt-5 flex flex-wrap items-center gap-3">
-                <p className="inline-flex items-center gap-2 rounded-full border border-primary/50 px-3 py-1 text-xs font-medium text-foreground lg:border-white/35 lg:text-white">
-                  <span className="h-1.5 w-1.5 rounded-full bg-primary lg:bg-white" aria-hidden="true" />
+                <p className="inline-flex items-center gap-2 rounded-full border border-primary/50 px-3 py-1 text-xs font-medium text-foreground">
+                  <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
                   {AMARU.status}
                 </p>
                 <a
                   href="/otto"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground lg:border-white/35 lg:text-white/90 lg:hover:bg-white/15"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
                 >
                   <ArrowLeft className="h-3 w-3" aria-hidden="true" />
                   Otto was v1
                 </a>
               </div>
             </div>
-            <Image
-              src="/images/projects/amaru/hero.webp"
-              alt="Amaru’s week planner on a laptop and phone, populated with a sample schedule"
-              width={2400}
-              height={1350}
-              sizes="(min-width: 1152px) 1104px, calc(100vw - 48px)"
-              priority
-              className="h-auto w-full rounded-xl border border-border lg:col-start-1 lg:row-start-1"
-            />
+            <div className="rounded-lg border border-border bg-secondary p-4 sm:p-6">
+              <div style={pictureName("amaru")} className="relative aspect-[16/10]">
+                <Image
+                  src="/images/projects/amaru/window.webp"
+                  alt="Amaru’s week planner on a laptop and phone, populated with a sample schedule"
+                  fill
+                  sizes="(min-width: 1152px) 600px, calc(100vw - 80px)"
+                  priority
+                  className="object-contain drop-shadow-[0_10px_16px_rgba(120,80,10,0.22)]"
+                />
+              </div>
+            </div>
           </div>
         </section>
 
