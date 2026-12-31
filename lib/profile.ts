@@ -223,11 +223,11 @@ export type Project = {
   repo?: string;
   // Said on the page of a project with no public link, so nobody hunts for one.
   access?: string;
-  // Alt text of the screenshot (thumb.webp on the card, card.webp on the page).
+  // Alt text of the screenshot (thumb.webp on the card, window.webp on the page).
   // Projects under client confidentiality have a drawing instead.
   shot?: string;
   art?: ArtKey;
-  // A dark app window: its card shows it whole with light space around it.
+  // A dark app window: its card shows window.webp whole, with light space around it.
   whole?: boolean;
 };
 
@@ -336,7 +336,7 @@ export const PROJECTS: Project[] = [
     ],
     tech: ["Python", "Bluetooth LE (FTMS)", "Tauri", "Windows"],
     live: "https://kallpa.qori.land",
-    shot: "Kallpa's ride HUD showing 240 watts, cadence, heart rate and time left in the interval",
+    shot: "Kallpa's ride window in a hard interval: 220 watts, cadence, heart rate, 41 seconds left and the next step",
     whole: true,
   },
   {
