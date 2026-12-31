@@ -24,7 +24,7 @@ export function personJsonLd() {
     "@id": PERSON_ID,
     name: PROFILE.name,
     url: SITE_URL,
-    image: `${SITE_URL}/images/lucas-ruiz.webp`,
+    image: `${SITE_URL}/images/lucas-photo.webp`,
     jobTitle: PROFILE.title,
     description: PROFILE.intro,
     sameAs: [

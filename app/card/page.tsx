@@ -40,11 +40,11 @@ export default function CardPage() {
           <div className="flex flex-col items-center text-center">
             <div className="relative h-24 w-24 overflow-hidden rounded-full ring-4 ring-primary/20">
               <Image
-                src="/images/lucas-ruiz.webp"
+                src="/images/lucas-photo.webp"
                 alt="Lucas Ruiz"
                 fill
                 sizes="96px"
-                className="origin-[50%_38%] scale-[1.3] object-cover"
+                className="object-cover object-top"
                 priority
               />
             </div>
