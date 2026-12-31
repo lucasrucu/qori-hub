@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 import { Eyebrow } from "@/components/Eyebrow";
 import { PROFILE } from "@/lib/profile";
 
@@ -18,6 +20,14 @@ export function About() {
             ))}
           </div>
           <div>
+            <Image
+              src="/images/lucas-ruiz.webp"
+              alt="Lucas Ruiz"
+              width={800}
+              height={800}
+              sizes="(min-width: 768px) 300px, 240px"
+              className="mb-8 aspect-square w-60 rounded-2xl border border-border object-cover md:w-full"
+            />
             <h3 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
               Currently
             </h3>
